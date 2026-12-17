@@ -1,0 +1,10 @@
+{
+  "description": "Empower agencies and sales teams to build, customize, and preview professional websites with tailored templates, features, and instant proposals.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
