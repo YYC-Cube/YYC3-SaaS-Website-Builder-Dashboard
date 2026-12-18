@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - 静态资源本地化：6 张行业主图转为 `public/yyc3-assets/hero-*.webp`（800×400，含显式宽高与 `decoding="async"`）；Plus Jakarta Sans 可变字体与 DM Mono 400/500 本地化为 3 个 WOFF2（`public/fonts/`），移除 Unsplash 与 Google Fonts 外链
 - 无障碍加固：弱化文字色值由 `#6B7094`/`#4A4F6A` 提升至 `#8A90B3`/`#7E84A6`（对比度 ≥4.5）、`:focus-visible` 焦点样式、`prefers-reduced-motion`、跳过主内容链接、单一 `h1` + 预览标题 `h2`、方案对话框 Tab 焦点陷阱与关闭后焦点归还
 - 自动化审计：`axe-core@4.14.1` 结构规则审计 + WCAG 对比度公式测试；jsdom + Testing Library + user-event DOM 交互测试（10 项）
+- 资产完整性门禁：`scripts/check-assets.mjs` 校验 17 个图片/字体为真实二进制（PNG/WebP/WOFF2 魔数，拒绝 Git LFS 指针）；CI checkout 启用 `lfs: true` 并新增 `check:assets` 步骤
 - Phase 1 商务闭环：多币种报价（INR/USD/EUR/CNY）与 50% 定金；配置 `localStorage` 持久化（`yyc3-dashboard:config`）、URL `?c=` 分享链接与恢复、重置配置；方案对话框新增「复制分享链接」
 - 行业对标与收尾日志：`docs/logs/2026-12-18-全局收尾闭环-会话日志.md`
 
