@@ -50,12 +50,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@5d5d0867f16b5d8ebd5fe3d91ea2ada930f8db67 # codeql-bundle-v2.27.7
+        uses: github/codeql-action/init@85fbd84f16fa50e45d9220231f4d97196476e3bf # codeql-bundle-v2.27.7
         with:
           languages: javascript-typescript
           build-mode: none
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@5d5d0867f16b5d8ebd5fe3d91ea2ada930f8db67 # codeql-bundle-v2.27.7
+        uses: github/codeql-action/analyze@85fbd84f16fa50e45d9220231f4d97196476e3bf # codeql-bundle-v2.27.7
         with:
           category: '/language:javascript-typescript'
