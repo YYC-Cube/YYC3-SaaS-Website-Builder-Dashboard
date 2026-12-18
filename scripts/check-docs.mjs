@@ -36,9 +36,6 @@ const SKIP_DIRECTORIES = new Set([
   '.git',
   'dist',
   '.figma',
-  'YYC3-团队通用-标规文档',
-  'YYC3-团队通用-开发指南',
-  'YYC3-项目闭环-验收系统',
 ]);
 
 const REQUIRED_FIELDS = [
@@ -79,7 +76,6 @@ function collectProjectDocs(directory, accumulator = []) {
     if (statSync(full).isDirectory()) {
       collectProjectDocs(full, accumulator);
     } else if (entry.endsWith('.md')) {
-      if (entry === 'YYC3-会话任务提示词.md') continue;
       accumulator.push(full);
     }
   }
@@ -149,7 +145,11 @@ for (const file of docs) {
     errors.push(`${relative}: 缺少标准品牌标语`);
   }
 
-  const footerCount = (text.match(/<p align="center">/g) || []).length;
+  // 统计页脚时忽略 fenced code block 与行内代码中的示例片段
+  const contentWithoutCode = text
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]*`/g, '');
+  const footerCount = (contentWithoutCode.match(/<p align="center">/g) || []).length;
   if (footerCount !== 1) {
     errors.push(`${relative}: 标准页脚应出现 1 次，实际 ${footerCount} 次`);
   }

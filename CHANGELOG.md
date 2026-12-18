@@ -4,6 +4,35 @@ All notable changes to YYC3-SaaS-Website-Builder-Dashboard are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). / 格式遵循 Keep a Changelog，版本号遵循语义化版本。
 
+## [1.1.0] - 2026-12-18
+
+### Added / 新增
+
+- 方案与报价单导出闭环：结构化方案对话框（`ProposalDialog`）、浏览器打印/另存 PDF、剪贴板复制、mailto 邮件草稿、打印样式 `src/styles/print.css` 与「启动项目」本地状态反馈
+- 国际化扩展至 141 个词条键（中英严格对齐），新增 `proposal` 命名空间
+- 模块化重构：`App.tsx` 由 1176 行降至 304 行，拆分 11 个 dashboard 组件并新增 `data/catalog.ts`、`lib/proposal.ts`、`lib/assets.ts`
+- Vitest 5.1.2 + `@vitest/coverage-v8` 覆盖率门禁（25 项测试；语句/行 ≥70%，分支 ≥65%，函数 ≥57%）
+- `scripts/check-headers.mjs` 标头门禁（93 个源码/脚本/配置文件）；全部源码、样式、配置与 48 个 UI 基础组件补齐 YYC³ 标头
+- 行业对标与生产演进评估文档（0004）与第二轮会话日志
+- 团队标规升级：`template_config.yaml` v4.0.0（对齐标头标尾与 front matter 字段顺序）、旧 `yanyu-cloud-logo.md` 升级为《YYC³ 团队通用-品牌图标规范》、任务提示词补齐标头标尾
+
+### Changed / 变更
+
+- 版本号升级至 1.1.0；合并 Dependabot #10（Radix 套件、Tailwind CSS 4.3.5、react-hook-form、tw-animate-css、oxfmt 等 35 项 minor/patch 更新）
+- 升级 `lucide-react` 0.487.0 → 1.92.0、`vitest` 3.2.7 → 5.1.2
+- `check:docs` 扩展为全量文档校验（51 篇、182+ 相对链接），`check:headers` 纳入 CI；CI 新增覆盖率与报告产物上传
+- `.figma/backup/package.json` 重命名为 `package.json.bak`，避免 Dependabot 扫描备份清单
+
+### Fixed / 修复
+
+- 修复历史验收文档两处失效链接（外部目录链接与开发标准文件名）
+- 修复文档校验脚本对代码块内页脚示例的误判
+- 修复 `scripts/check-i18n-coverage.mjs` 命名空间白名单遗漏 `proposal`
+
+### Removed / 移除
+
+- 移除 14 个未使用运行时依赖：`@emotion/react`、`@emotion/styled`、`@mui/icons-material`、`@mui/material`、`@popperjs/core`、`canvas-confetti`、`date-fns`、`motion`、`react-dnd`、`react-dnd-html5-backend`、`react-popper`、`react-responsive-masonry`、`react-router`、`react-slick`
+
 ## [1.0.0] - 2026-12-18
 
 ### Added / 新增

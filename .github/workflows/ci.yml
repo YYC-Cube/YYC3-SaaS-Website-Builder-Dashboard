@@ -47,8 +47,11 @@ jobs:
       - name: Documentation check
         run: pnpm run check:docs
 
-      - name: Unit tests
-        run: pnpm run test
+      - name: Headers check
+        run: pnpm run check:headers
+
+      - name: Unit tests & coverage
+        run: pnpm run test:coverage
 
       - name: Production build
         run: pnpm run build
@@ -58,5 +61,13 @@ jobs:
         with:
           name: dist
           path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage
           retention-days: 7
           if-no-files-found: error

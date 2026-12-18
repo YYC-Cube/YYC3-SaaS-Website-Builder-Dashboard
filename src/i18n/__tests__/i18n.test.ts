@@ -25,7 +25,9 @@ import {
   SUPPORTED_APP_LOCALES,
   createI18nEngine,
   flattenMessages,
+  i18nEngine,
   isAppLocale,
+  registerLocaleMessages,
 } from '../index';
 
 describe('locale tables', () => {
@@ -85,5 +87,32 @@ describe('I18nEngine integration', () => {
 
     await engine.setLocale('zh-CN');
     expect(engine.t('common.productName')).toBe('智能建站工作台');
+  });
+});
+
+describe('locale utilities', () => {
+  it('flattens nested locale objects into dotted keys', () => {
+    expect(
+      flattenMessages({
+        nested: { greeting: 'hello', deep: { label: 'YYC³' } },
+        top: 'value',
+      }),
+    ).toEqual({
+      'nested.greeting': 'hello',
+      'nested.deep.label': 'YYC³',
+      top: 'value',
+    });
+  });
+
+  it('merges runtime locale overrides without dropping existing keys', async () => {
+    await i18nEngine.setLocale('en');
+    registerLocaleMessages('en', { runtime: { banner: 'Runtime Override' } });
+    expect(i18nEngine.t('runtime.banner')).toBe('Runtime Override');
+
+    registerLocaleMessages('en', { runtime: { banner: 'Updated Override' } });
+    expect(i18nEngine.t('runtime.banner')).toBe('Updated Override');
+    expect(i18nEngine.t('common.productName')).toBe('Website Builder');
+
+    await i18nEngine.setLocale('zh-CN');
   });
 });

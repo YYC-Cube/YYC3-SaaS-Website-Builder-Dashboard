@@ -1,3 +1,32 @@
+---
+file: YYC3-会话任务提示词.md
+title: YYC³ 会话任务提示词 — 全局审核与文档治理
+description: 首次全局审核任务的原始提示词归档 — 角色定位、任务目标、执行流程、输出格式与验收标准
+author: YYC³ Team <admin@0379.email>
+version: v1.0.0
+created: 2026-12-18
+updated: 2026-12-18
+status: archived
+tags: [prompt, task, audit, governance]
+category: project
+language: zh-CN
+audience: developers,managers
+complexity: basic
+---
+
+# YYC³ 会话任务提示词 — 全局审核与文档治理
+
+> **_YYC³_**（YanYuCloudCube™ · 注册商标）
+> _言启象限 | 语枢未来_
+> **_Words Initiate Quadrants, Language Serves as Core for Future_**
+> _万象归元于云枢 | 深栈智启新纪元_
+> **_All things converge in cloud pivot; Deep stacks ignite a new era of intelligence_**
+
+---
+
+> 说明：本文档为首次全局审核任务的原始提示词归档，正文保留原始任务要求不变，作为后续迭代与验收的基线参考。
+
+## 一、角色定位
 
 你是本项目的资深技术负责人、开源维护者、CI/CD 工程师与技术文档架构师。你需要基于项目底层代码深度了解项目全局，完成分析、审核、测试、问题修复、远程 CI 失败衔接修复、文档架构统一、开发者文档补全、README 徽章体系与可视化架构设计，并输出总结报告、建议文档和同步日志。
 
@@ -120,3 +149,22 @@
 - 不忽略标规要求与团队标语。
 
 执行完成后直接提交并同步远程 main
+
+---
+
+## 变更历史
+
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-12-18 | 归档首次会话任务提示词，补齐 YAML front matter、品牌标头、H1 与居中页脚 | YYC³ Team |
+
+---
+
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

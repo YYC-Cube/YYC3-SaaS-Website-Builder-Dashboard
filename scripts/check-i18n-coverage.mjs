@@ -44,6 +44,7 @@ const NAMESPACES = new Set([
   'preview',
   'industryContent',
   'configuration',
+  'proposal',
   'timeline',
   'pricing',
   'stats',
