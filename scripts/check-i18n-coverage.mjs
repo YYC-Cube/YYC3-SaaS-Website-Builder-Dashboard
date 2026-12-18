@@ -48,6 +48,7 @@ const NAMESPACES = new Set([
   'timeline',
   'pricing',
   'stats',
+  'currency',
   'a11y',
 ]);
 

@@ -74,7 +74,7 @@ export function TemplateThumbnail({ t: template, selected, industryLabel }: Temp
       )}
       <div className="px-2 py-1.5 bg-white/5">
         <p className="text-[10px] font-semibold text-[#C5C8D8]">{template.name}</p>
-        <p className="text-[9px] text-[#6B7094]">{industryLabel}</p>
+        <p className="text-[9px] text-[#8A90B3]">{industryLabel}</p>
       </div>
     </div>
   );

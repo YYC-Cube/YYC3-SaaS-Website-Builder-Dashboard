@@ -96,12 +96,12 @@ export const INDUSTRY_SLUGS: Record<Industry, string> = {
 };
 
 export const INDUSTRY_HERO_IMAGES: Record<Industry, string> = {
-  Doctor: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&h=400&fit=crop&auto=format',
-  Homeopathy: 'https://images.unsplash.com/photo-1543362906-acfc16c67564?w=800&h=400&fit=crop&auto=format',
-  School: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&h=400&fit=crop&auto=format',
-  Hotel: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=400&fit=crop&auto=format',
-  'Real Estate': 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=400&fit=crop&auto=format',
-  Restaurant: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=400&fit=crop&auto=format',
+  Doctor: 'yyc3-assets/hero-doctor.webp',
+  Homeopathy: 'yyc3-assets/hero-homeopathy.webp',
+  School: 'yyc3-assets/hero-school.webp',
+  Hotel: 'yyc3-assets/hero-hotel.webp',
+  'Real Estate': 'yyc3-assets/hero-realestate.webp',
+  Restaurant: 'yyc3-assets/hero-restaurant.webp',
 };
 
 export const COLOR_THEME_MESSAGE_KEYS: Record<ColorTheme, string> = {
@@ -224,8 +224,13 @@ export const STAT_ITEMS: {
   { labelKey: 'stats.thisMonth', valueKey: 'stats.monthValue', icon: DollarSign, color: '#EC4899' },
 ];
 
-export const TIER_ITEMS: { id: 'starter' | 'pro' | 'enterprise'; labelKey: string; price: string }[] = [
-  { id: 'starter', labelKey: 'pricing.tierStarter', price: '₹15k' },
-  { id: 'pro', labelKey: 'pricing.tierPro', price: '₹35k' },
-  { id: 'enterprise', labelKey: 'pricing.tierEnterprise', price: '₹75k+' },
+export const TIER_ITEMS: {
+  id: 'starter' | 'pro' | 'enterprise';
+  labelKey: string;
+  priceINR: number;
+  suffix: string;
+}[] = [
+  { id: 'starter', labelKey: 'pricing.tierStarter', priceINR: 15000, suffix: '' },
+  { id: 'pro', labelKey: 'pricing.tierPro', priceINR: 35000, suffix: '' },
+  { id: 'enterprise', labelKey: 'pricing.tierEnterprise', priceINR: 75000, suffix: '+' },
 ];

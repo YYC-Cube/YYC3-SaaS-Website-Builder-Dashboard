@@ -35,9 +35,11 @@ YYC3-SaaS-Website-Builder-Dashboard is a client-side demo dashboard with no back
 
 - No accounts, payments, tracking, or network uploads — all configuration and pricing data stay in the browser / 无账号、付费、追踪或上传，全部配置与报价数据留在浏览器内
 - Demo/mock data only: quote calculation and project stats are deterministic front-end logic / 仅使用演示/模拟数据，报价与项目统计均为确定性的前端逻辑
-- Only third-party network requests are public Unsplash hero images and Google Fonts stylesheets referenced in source / 仅有的第三方网络请求为源码引用的 Unsplash 公开图片与 Google Fonts 样式表
+- No third-party runtime network requests: hero images are bundled WebP files under `public/yyc3-assets/` and fonts are self-hosted WOFF2 under `public/fonts/` (SIL OFL 1.1) / 运行时无第三方网络请求：行业主图已本地化为 `public/yyc3-assets/` 下的 WebP，字体已自托管为 `public/fonts/` 下的 WOFF2（SIL OFL 1.1）
 - No `dangerouslySetInnerHTML`; user-visible content is rendered as plain text / 不使用 `dangerouslySetInnerHTML`，界面内容均按纯文本渲染
-- Locale preference is stored in `localStorage` only (`yyc3-dashboard:locale`), never transmitted / 语种偏好仅保存于 `localStorage`（`yyc3-dashboard:locale`），不对外传输
+- Locale preference and dashboard configuration are stored in `localStorage` only (`yyc3-dashboard:locale`, `yyc3-dashboard:config`), never transmitted / 语种偏好与工作台配置仅保存于 `localStorage`（`yyc3-dashboard:locale`、`yyc3-dashboard:config`），不对外传输
+- Share links encode only non-sensitive configuration (industry, template, colors, pages, features, currency) into the URL `?c=` parameter; no server upload or tracking / 分享链接仅将非敏感配置（行业、模板、颜色、页面、功能、币种）编码到 URL `?c=` 参数，不上传服务器、不做追踪
+- Proposal export uses local browser APIs only (print dialog, clipboard, `mailto:`); no proposal content leaves the device unless the user chooses to print or email it / 方案导出仅使用浏览器本地能力（打印、剪贴板、`mailto:`），除非用户主动打印或发送邮件，方案内容不会离开设备
 - Release builds run dependency and configuration checks through GitHub Actions CI / 发布构建通过 GitHub Actions CI 执行依赖与配置校验
 
 ## Scope / 范围

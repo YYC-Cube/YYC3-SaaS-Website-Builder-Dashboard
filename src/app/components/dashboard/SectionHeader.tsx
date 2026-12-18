@@ -41,13 +41,13 @@ export function SectionHeader({ label, open, onClick }: SectionHeaderProps) {
       }
       className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left group hover:bg-white/5 transition-colors"
     >
-      <span className="text-[11px] font-semibold tracking-widest uppercase text-[#6B7094] group-hover:text-[#9DA3C0] transition-colors">
+      <span className="text-[11px] font-semibold tracking-widest uppercase text-[#8A90B3] group-hover:text-[#9DA3C0] transition-colors">
         {label}
       </span>
       {open ? (
-        <ChevronUp size={13} className="text-[#6B7094]" aria-hidden="true" />
+        <ChevronUp size={13} className="text-[#8A90B3]" aria-hidden="true" />
       ) : (
-        <ChevronDown size={13} className="text-[#6B7094]" aria-hidden="true" />
+        <ChevronDown size={13} className="text-[#8A90B3]" aria-hidden="true" />
       )}
     </button>
   );

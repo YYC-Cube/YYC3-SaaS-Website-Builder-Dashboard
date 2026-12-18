@@ -38,7 +38,7 @@ export function StatsGrid() {
               <span style={{ color: stat.color }}>
                 <Icon size={12} aria-hidden="true" />
               </span>
-              <span className="text-[10px] text-[#6B7094]">{t(stat.labelKey)}</span>
+              <span className="text-[10px] text-[#8A90B3]">{t(stat.labelKey)}</span>
             </div>
             <p className="text-sm font-bold text-white">{t(stat.valueKey)}</p>
           </div>

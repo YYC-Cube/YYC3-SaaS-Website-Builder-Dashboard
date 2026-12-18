@@ -35,6 +35,7 @@ const proposal = buildProposal(
   {
     basePriceLabel: '₹15,000',
     totalPriceLabel: '₹17,000',
+    depositLabel: '₹8,500',
     approxUsdLabel: '≈ $202 USD',
     tierLabel: '入门版',
     totalDaysLabel: '8 天',
@@ -50,6 +51,7 @@ const proposal = buildProposal(
     features: '功能',
     basePrice: '基础网站',
     total: '总计',
+    deposit: '定金（50%）',
     tier: '套餐档位',
     timeline: '项目周期',
     estimatedDelivery: '预计交付',
@@ -72,7 +74,13 @@ describe('ProposalDialog', () => {
   it('renders accessible dialog content and actions when open', () => {
     const html = renderToStaticMarkup(
       <I18nProvider>
-        <ProposalDialog open intent="preview" proposal={proposal} onClose={() => undefined} />
+        <ProposalDialog
+          open
+          intent="preview"
+          proposal={proposal}
+          shareUrl="http://localhost:8443/?c=eyJ0ZXN0Ijp0cnVlfQ"
+          onClose={() => undefined}
+        />
       </I18nProvider>,
     );
     expect(html).toContain('role="dialog"');
@@ -83,6 +91,8 @@ describe('ProposalDialog', () => {
     expect(html).toContain('打印 / 另存为 PDF');
     expect(html).toContain('复制报价文本');
     expect(html).toContain('通过邮件发送');
+    expect(html).toContain('复制分享链接');
     expect(html).toContain('mailto:?subject=');
+    expect(html).toContain('定金（50%）');
   });
 });

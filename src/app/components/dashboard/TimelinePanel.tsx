@@ -44,7 +44,7 @@ export function TimelinePanel({ quote }: TimelinePanelProps) {
           <div key={phase.id}>
             <div className="flex justify-between items-center mb-1">
               <span className="text-[11px] text-[#9DA3C0]">{t(PHASE_MESSAGE_KEYS[phase.id])}</span>
-              <span className="text-[10px] font-mono text-[#6B7094]">
+              <span className="text-[10px] font-mono text-[#8A90B3]">
                 {t('timeline.daysShort', { days: phase.days })}
               </span>
             </div>

@@ -1,8 +1,8 @@
 /**
  * file: ProposalDialog.tsx
- * description: 方案与报价单对话框 — 打印/PDF、复制文本与邮件发送
+ * description: 方案与报价单对话框 — 打印/PDF、复制文本、分享链接与邮件发送
  * author: YYC³ Team
- * version: v1.0.0
+ * version: v1.1.0
  * created: 2026-12-18
  * updated: 2026-12-18
  * status: active
@@ -11,12 +11,12 @@
  * copyright: YYC³ Team
  * license: MIT
  *
- * brief: 展示结构化方案文档，支持打印另存 PDF、复制纯文本与 mailto 发送。
+ * brief: 展示结构化方案文档，支持打印另存 PDF、复制纯文本、复制分享链接与 mailto 发送。
  *
  * details:
  * - intent === 'print' 时在打开后自动调用 window.print()
- * - 支持 Escape 关闭、遮罩点击关闭、打开时聚焦关闭按钮
- * - 复制状态通过 aria-live 通报，打印区域 id 为 proposal-print-area 供打印样式使用
+ * - 支持 Escape 关闭、遮罩点击关闭、打开时聚焦关闭按钮、Tab 焦点陷阱与关闭后焦点归还
+ * - 复制/分享状态通过 aria-live 通报，打印区域 id 为 proposal-print-area
  *
  * dependencies: react, lucide-react, ../../context/I18nContext, ../../data/catalog, ../../lib/proposal
  * exports: ProposalDialog, ProposalDialogProps
@@ -24,7 +24,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { X, Printer, Copy, Mail } from 'lucide-react';
+import { X, Printer, Copy, Mail, Link2 } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
 import type { ProposalIntent } from '../../data/catalog';
 import type { ProposalDocument } from '../../lib/proposal';
@@ -33,13 +33,18 @@ export interface ProposalDialogProps {
   open: boolean;
   intent: ProposalIntent;
   proposal: ProposalDocument | null;
+  shareUrl?: string;
   onClose: () => void;
 }
 
-type CopyStatus = 'idle' | 'copied' | 'failed';
+type CopyStatus = 'idle' | 'copied' | 'linkCopied' | 'failed' | 'linkFailed';
 
-export function ProposalDialog({ open, intent, proposal, onClose }: ProposalDialogProps) {
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+export function ProposalDialog({ open, intent, proposal, shareUrl, onClose }: ProposalDialogProps) {
   const { t } = useI18n();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
 
@@ -49,7 +54,24 @@ export function ProposalDialog({ open, intent, proposal, onClose }: ProposalDial
     const previousFocus = document.activeElement as HTMLElement | null;
     const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 0);
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = [
+        ...dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ].filter((element) => element.offsetParent !== null || element === document.activeElement);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -76,7 +98,29 @@ export function ProposalDialog({ open, intent, proposal, onClose }: ProposalDial
     }
   }, [proposal]);
 
+  const handleCopyLink = useCallback(async () => {
+    if (!shareUrl) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyStatus('linkCopied');
+    } catch {
+      setCopyStatus('linkFailed');
+    }
+  }, [shareUrl]);
+
   if (!open || !proposal) return null;
+
+  const statusMessage =
+    copyStatus === 'copied'
+      ? t('proposal.copied')
+      : copyStatus === 'linkCopied'
+        ? t('proposal.linkCopied')
+        : copyStatus === 'failed'
+          ? t('proposal.copyFailed')
+          : copyStatus === 'linkFailed'
+            ? t('proposal.linkCopyFailed')
+            : '';
 
   return (
     <div
@@ -87,6 +131,7 @@ export function ProposalDialog({ open, intent, proposal, onClose }: ProposalDial
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="proposal-dialog-title"
@@ -121,7 +166,7 @@ export function ProposalDialog({ open, intent, proposal, onClose }: ProposalDial
               <p className="text-xs text-slate-500 mt-1">{proposal.generatedAtLine}</p>
             </header>
 
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
               {proposal.details.map((item) => (
                 <div key={item.label} className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
                   <dt className="text-slate-500">{item.label}</dt>
@@ -186,8 +231,19 @@ export function ProposalDialog({ open, intent, proposal, onClose }: ProposalDial
             <Copy size={13} aria-hidden="true" />
             {t('proposal.copyAction')}
           </button>
+          {shareUrl && (
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all hover:bg-white/10"
+              style={{ background: 'rgba(255,255,255,0.05)', color: '#C5C8D8', border: '1px solid rgba(255,255,255,0.1)' }}
+            >
+              <Link2 size={13} aria-hidden="true" />
+              {t('proposal.copyLinkAction')}
+            </button>
+          )}
           <span role="status" aria-live="polite" className="text-[11px] text-[#9DA3C0] min-w-[1px]">
-            {copyStatus === 'copied' ? t('proposal.copied') : copyStatus === 'failed' ? t('proposal.copyFailed') : ''}
+            {statusMessage}
           </span>
           <a
             href={proposal.mailtoHref}

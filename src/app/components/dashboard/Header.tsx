@@ -24,16 +24,22 @@ import {
   Settings,
   ChevronDown,
   Languages,
+  Menu,
 } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
 import { publicAsset } from '../../lib/assets';
 
-export function Header() {
+export interface HeaderProps {
+  sidebarOpen: boolean;
+  onToggleSidebar: () => void;
+}
+
+export function Header({ sidebarOpen, onToggleSidebar }: HeaderProps) {
   const { locale, setLocale, t } = useI18n();
 
   return (
     <header
-      className="flex items-center justify-between px-5 py-0 shrink-0 z-50"
+      className="flex items-center justify-between gap-2 px-3 sm:px-5 py-0 shrink-0 z-[80]"
       style={{
         height: '56px',
         background: '#0A0C13',
@@ -41,23 +47,33 @@ export function Header() {
       }}
     >
       {/* Brand */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label={t('a11y.toggleSidebar')}
+          aria-controls="app-sidebar"
+          aria-expanded={sidebarOpen}
+          className="lg:hidden p-2 -ml-1 rounded-lg hover:bg-white/5 transition-colors"
+        >
+          <Menu size={18} className="text-[#C5C8D8]" aria-hidden="true" />
+        </button>
+        <div className="flex items-center gap-2 min-w-0">
           <img
             src={publicAsset('yyc3-icons/web/favicon-64.png')}
             alt="YYC³"
             width={28}
             height={28}
-            className="w-7 h-7 rounded-lg"
+            className="w-7 h-7 rounded-lg shrink-0"
           />
-          <span className="text-sm font-bold text-white tracking-tight">{t('common.brand')}</span>
-          <span className="hidden md:inline text-[10px] font-medium text-[#9DA3C0]">
+          <h1 className="text-sm font-bold text-white tracking-tight truncate">{t('common.brand')}</h1>
+          <span className="hidden md:inline text-[10px] font-medium text-[#9DA3C0] truncate">
             {t('common.productName')}
           </span>
         </div>
-        <div className="w-px h-4 bg-white/10 mx-1" />
+        <div className="hidden sm:block w-px h-4 bg-white/10 mx-1" />
         <span
-          className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+          className="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full"
           style={{ background: 'rgba(99,102,241,0.2)', color: '#A5B4FC' }}
         >
           {t('common.pro')}
@@ -69,10 +85,10 @@ export function Header() {
         className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg w-64"
         style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
       >
-        <Search size={13} className="text-[#6B7094]" aria-hidden="true" />
-        <span className="text-xs text-[#6B7094]">{t('header.searchPlaceholder')}</span>
+        <Search size={13} className="text-[#8A90B3]" aria-hidden="true" />
+        <span className="text-xs text-[#8A90B3]">{t('header.searchPlaceholder')}</span>
         <kbd
-          className="ml-auto text-[9px] text-[#6B7094] px-1.5 py-0.5 rounded"
+          className="ml-auto text-[9px] text-[#8A90B3] px-1.5 py-0.5 rounded"
           style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}
         >
           {t('header.searchShortcut')}
@@ -88,7 +104,7 @@ export function Header() {
           className="flex items-center gap-0.5 p-0.5 rounded-lg"
           style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
         >
-          <Languages size={12} className="text-[#6B7094] mx-1" aria-hidden="true" />
+          <Languages size={12} className="hidden sm:block text-[#8A90B3] mx-1" aria-hidden="true" />
           <button
             type="button"
             onClick={() => setLocale('zh-CN')}
@@ -97,7 +113,7 @@ export function Header() {
             className="px-2 py-1 rounded-md text-[10px] font-semibold transition-colors"
             style={{
               background: locale === 'zh-CN' ? 'rgba(99,102,241,0.3)' : 'transparent',
-              color: locale === 'zh-CN' ? '#E8EAF0' : '#6B7094',
+              color: locale === 'zh-CN' ? '#E8EAF0' : '#8A90B3',
             }}
           >
             {t('common.zhLabel')}
@@ -110,7 +126,7 @@ export function Header() {
             className="px-2 py-1 rounded-md text-[10px] font-semibold transition-colors"
             style={{
               background: locale === 'en' ? 'rgba(99,102,241,0.3)' : 'transparent',
-              color: locale === 'en' ? '#E8EAF0' : '#6B7094',
+              color: locale === 'en' ? '#E8EAF0' : '#8A90B3',
             }}
           >
             {t('common.enLabel')}
@@ -128,7 +144,7 @@ export function Header() {
         <button
           type="button"
           aria-label={t('header.settings')}
-          className="p-2 rounded-lg hover:bg-white/5 transition-colors"
+          className="hidden sm:flex p-2 rounded-lg hover:bg-white/5 transition-colors"
         >
           <Settings size={15} className="text-[#9DA3C0]" aria-hidden="true" />
         </button>
@@ -146,9 +162,9 @@ export function Header() {
           </div>
           <div className="hidden sm:block text-left">
             <p className="text-xs font-semibold text-white leading-none">{t('header.userName')}</p>
-            <p className="text-[10px] text-[#6B7094] leading-none mt-0.5">{t('header.userRole')}</p>
+            <p className="text-[10px] text-[#8A90B3] leading-none mt-0.5">{t('header.userRole')}</p>
           </div>
-          <ChevronDown size={12} className="text-[#6B7094]" aria-hidden="true" />
+          <ChevronDown size={12} className="text-[#8A90B3]" aria-hidden="true" />
         </button>
       </div>
     </header>

@@ -19,6 +19,7 @@
  */
 
 import { useI18n } from '../../context/I18nContext';
+import { publicAsset } from '../../lib/assets';
 import {
   INDUSTRY_MESSAGE_KEYS,
   INDUSTRY_CONTENT_MESSAGE_KEYS,
@@ -53,7 +54,7 @@ export function WebsitePreview({
     colorTheme === 'Custom'
       ? { ...baseTheme, primary: customColor, secondary: customColor }
       : baseTheme;
-  const heroImage = INDUSTRY_HERO_IMAGES[industry];
+  const heroImage = publicAsset(INDUSTRY_HERO_IMAGES[industry]);
   const industryLabel = t(INDUSTRY_MESSAGE_KEYS[industry]);
   const contentKeys = INDUSTRY_CONTENT_MESSAGE_KEYS[industry];
   const siteName =
@@ -103,15 +104,22 @@ export function WebsitePreview({
 
       {/* Hero */}
       <div className="relative overflow-hidden" style={{ height: mode === 'mobile' ? '160px' : '220px' }}>
-        <img src={heroImage} alt={industryLabel} className="w-full h-full object-cover" />
+        <img
+          src={heroImage}
+          alt={industryLabel}
+          width={800}
+          height={400}
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
         <div
           className="absolute inset-0"
           style={{ background: `linear-gradient(135deg, ${theme.primary}CC, ${theme.secondary}99)` }}
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-          <h1 className="text-white font-bold leading-tight" style={{ fontSize: mode === 'mobile' ? '14px' : '20px' }}>
+          <h2 className="text-white font-bold leading-tight" style={{ fontSize: mode === 'mobile' ? '14px' : '20px' }}>
             {t(contentKeys.headline)}
-          </h1>
+          </h2>
           <p className="text-white/80 mt-1" style={{ fontSize: mode === 'mobile' ? '10px' : '12px' }}>
             {t(contentKeys.sub)}
           </p>

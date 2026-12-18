@@ -74,6 +74,8 @@ export interface QuoteSummary {
   pagePrice: number;
   featurePrice: number;
   totalPrice: number;
+  /** 定金（总价 50%，四舍五入到整数 INR） */
+  depositPrice: number;
   approxUsd: number;
   totalDays: number;
   tier: TierId;
@@ -125,6 +127,7 @@ export function calculateQuote({ pagesCount, features }: QuoteInput): QuoteSumma
     pagePrice,
     featurePrice,
     totalPrice,
+    depositPrice: Math.round(totalPrice * DEPOSIT_RATE),
     approxUsd: Math.round(totalPrice / USD_RATE),
     totalDays,
     tier: getTier(totalPrice),
@@ -140,4 +143,60 @@ export function formatINR(amount: number): string {
 /** 以紧凑格式输出加价（例如 ₹8k） */
 export function formatINRCompact(amount: number): string {
   return `₹${(amount / 1000).toFixed(0)}k`;
+}
+
+// ─── Currency & Deposit (Phase 1) ────────────────────────────────────────────
+
+/** 支持的报价币种 */
+export type Currency = 'INR' | 'USD' | 'EUR' | 'CNY';
+
+/** 支持的币种列表（顺序用于选择器展示） */
+export const CURRENCIES: readonly Currency[] = ['INR', 'USD', 'EUR', 'CNY'];
+
+/** 1 单位目标币种对应的 INR 金额（用于从 INR 基准价换算） */
+export const INR_PER_CURRENCY: Record<Currency, number> = {
+  INR: 1,
+  USD: 84,
+  EUR: 92,
+  CNY: 11.6,
+};
+
+/** 各币种符号 */
+export const CURRENCY_SYMBOLS: Record<Currency, string> = {
+  INR: '₹',
+  USD: '$',
+  EUR: '€',
+  CNY: '¥',
+};
+
+/** 各币种显示名称对应的 i18n 键（集中声明便于静态校验） */
+export const CURRENCY_LABEL_KEYS: Record<Currency, string> = {
+  INR: 'currency.INR',
+  USD: 'currency.USD',
+  EUR: 'currency.EUR',
+  CNY: 'currency.CNY',
+};
+
+/** 定金比例（50%） */
+export const DEPOSIT_RATE = 0.5;
+
+/** 将 INR 金额换算为目标币种并四舍五入到整数 */
+export function convertFromINR(amountINR: number, currency: Currency): number {
+  const rate = INR_PER_CURRENCY[currency] ?? 1;
+  return Math.round(amountINR / rate);
+}
+
+/** 以目标币种格式化金额（无小数，使用千分位） */
+export function formatCurrency(amountINR: number, currency: Currency): string {
+  const amount = convertFromINR(amountINR, currency);
+  if (currency === 'INR') return `₹${amount.toLocaleString('en-IN')}`;
+  return `${CURRENCY_SYMBOLS[currency]}${amount.toLocaleString('en-US')}`;
+}
+
+/** 以目标币种格式化紧凑金额（用于功能加价与档位标签） */
+export function formatCurrencyCompact(amountINR: number, currency: Currency): string {
+  const amount = convertFromINR(amountINR, currency);
+  if (currency === 'INR') return `₹${Math.round(amount / 1000)}k`;
+  if (amount >= 1000) return `${CURRENCY_SYMBOLS[currency]}${(amount / 1000).toFixed(1)}k`;
+  return `${CURRENCY_SYMBOLS[currency]}${amount}`;
 }

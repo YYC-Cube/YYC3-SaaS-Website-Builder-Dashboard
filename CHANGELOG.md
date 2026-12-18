@@ -4,6 +4,30 @@ All notable changes to YYC3-SaaS-Website-Builder-Dashboard are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). / 格式遵循 Keep a Changelog，版本号遵循语义化版本。
 
+## [1.2.0] - 2026-12-18
+
+### Added / 新增
+
+- 响应式与移动端：`<1024px` 侧栏抽屉（菜单按钮 / 遮罩 / Esc 关闭 / 关闭按钮）、`<1280px` 单列堆叠、Header 小屏收敛；320–1440px 全视口无横向滚动
+- 静态资源本地化：6 张行业主图转为 `public/yyc3-assets/hero-*.webp`（800×400，含显式宽高与 `decoding="async"`）；Plus Jakarta Sans 可变字体与 DM Mono 400/500 本地化为 3 个 WOFF2（`public/fonts/`），移除 Unsplash 与 Google Fonts 外链
+- 无障碍加固：弱化文字色值由 `#6B7094`/`#4A4F6A` 提升至 `#8A90B3`/`#7E84A6`（对比度 ≥4.5）、`:focus-visible` 焦点样式、`prefers-reduced-motion`、跳过主内容链接、单一 `h1` + 预览标题 `h2`、方案对话框 Tab 焦点陷阱与关闭后焦点归还
+- 自动化审计：`axe-core@4.14.1` 结构规则审计 + WCAG 对比度公式测试；jsdom + Testing Library + user-event DOM 交互测试（10 项）
+- Phase 1 商务闭环：多币种报价（INR/USD/EUR/CNY）与 50% 定金；配置 `localStorage` 持久化（`yyc3-dashboard:config`）、URL `?c=` 分享链接与恢复、重置配置；方案对话框新增「复制分享链接」
+- 行业对标与收尾日志：`docs/logs/2026-12-18-全局收尾闭环-会话日志.md`
+
+### Changed / 变更
+
+- 版本号升级至 1.2.0；词条扩展至 155 键（中英严格对齐）
+- 测试体系：8 个测试文件、50 项测试；覆盖率语句 88.15% / 分支 80.37% / 函数 84.82% / 行 90.57%；阈值提升至语句/行 ≥85%、分支 ≥75%、函数 ≥80%
+- 构建产物：JS 240.67 KB（gzip 74.74 KB）、CSS 96.75 KB（gzip 15.70 KB）；子路径构建（`FIGMA_PUBLIC_URL`）下字体/图标路径正确带前缀
+- README、CHANGELOG、SECURITY、ATTRIBUTIONS 与 0003/0004/0303/0306/0401/0501/0701 文档同步 1.2.0 能力与隐私边界
+
+### Fixed / 修复
+
+- 修复弱对比度文字在深色背景不满足 WCAG AA 的问题
+- 修复方案对话框缺少焦点陷阱与移动端溢出隐患
+- 修复报价面板缺少定金展示行的问题
+
 ## [1.1.0] - 2026-12-18
 
 ### Added / 新增

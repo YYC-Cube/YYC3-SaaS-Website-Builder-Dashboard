@@ -23,6 +23,9 @@ import {
   BASE_DAYS,
   BASE_PRICE,
   calculateQuote,
+  convertFromINR,
+  formatCurrency,
+  formatCurrencyCompact,
   formatINR,
   formatINRCompact,
   getTier,
@@ -111,5 +114,41 @@ describe('currency formatting', () => {
   it('formats compact feature surcharges', () => {
     expect(formatINRCompact(2000)).toBe('₹2k');
     expect(formatINRCompact(15000)).toBe('₹15k');
+  });
+});
+
+
+describe('deposit and currency conversion', () => {
+  it('includes a 50% deposit in the quote summary', () => {
+    const quote = calculateQuote({ pagesCount: 3, features: ['WhatsApp Integration', 'SEO'] });
+    expect(quote.totalPrice).toBe(23000);
+    expect(quote.depositPrice).toBe(11500);
+    const odd = calculateQuote({ pagesCount: 4, features: ['SEO'] });
+    expect(odd.totalPrice).toBe(24000);
+    expect(odd.depositPrice).toBe(12000);
+  });
+
+  it('converts INR amounts into supported currencies', () => {
+    expect(convertFromINR(15000, 'INR')).toBe(15000);
+    expect(convertFromINR(15000, 'USD')).toBe(179);
+    expect(convertFromINR(15000, 'EUR')).toBe(163);
+    expect(convertFromINR(15000, 'CNY')).toBe(1293);
+  });
+
+  it('formats quote amounts per currency', () => {
+    expect(formatCurrency(15000, 'INR')).toBe('₹15,000');
+    expect(formatCurrency(15000, 'USD')).toBe('$179');
+    expect(formatCurrency(15000, 'EUR')).toBe('€163');
+    expect(formatCurrency(15000, 'CNY')).toBe('¥1,293');
+    expect(formatCurrency(23000, 'USD')).toBe('$274');
+  });
+
+  it('formats compact surcharge and tier labels per currency', () => {
+    expect(formatCurrencyCompact(2000, 'INR')).toBe('₹2k');
+    expect(formatCurrencyCompact(2000, 'USD')).toBe('$24');
+    expect(formatCurrencyCompact(15000, 'USD')).toBe('$179');
+    expect(formatCurrencyCompact(75000, 'INR')).toBe('₹75k');
+    expect(formatCurrencyCompact(75000, 'EUR')).toBe('€815');
+    expect(formatCurrencyCompact(75000, 'CNY')).toBe('¥6.5k');
   });
 });

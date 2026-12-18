@@ -36,6 +36,7 @@ const labels: ProposalLabels = {
   features: 'Features',
   basePrice: 'Base website',
   total: 'Total',
+  deposit: 'Deposit (50%)',
   tier: 'Package tier',
   timeline: 'Project timeline',
   estimatedDelivery: 'Estimated delivery',
@@ -57,6 +58,7 @@ const selection: ProposalSelection = {
 const quote: ProposalQuoteView = {
   basePriceLabel: '₹15,000',
   totalPriceLabel: '₹23,000',
+  depositLabel: '₹11,500',
   approxUsdLabel: '≈ $274 USD',
   tierLabel: 'Starter',
   totalDaysLabel: '11 days',
@@ -81,6 +83,7 @@ describe('buildProposal', () => {
     expect(doc.pricing).toEqual([
       { label: 'Base website', value: '₹15,000' },
       { label: 'Total', value: '₹23,000' },
+      { label: 'Deposit (50%)', value: '₹11,500' },
       { label: 'Package tier', value: 'Starter' },
     ]);
     expect(doc.timeline).toHaveLength(2);
@@ -94,6 +97,7 @@ describe('buildProposal', () => {
     expect(doc.plainText).toContain('Industry: Doctor');
     expect(doc.plainText).toContain('- WhatsApp Integration: ₹2,000');
     expect(doc.plainText).toContain('Total: ₹23,000 (≈ $274 USD)');
+    expect(doc.plainText).toContain('Deposit (50%): ₹11,500');
     expect(doc.plainText).toContain('- Development: 5 days');
     expect(doc.plainText).toContain('Estimated delivery: 11 days');
     expect(doc.plainText.endsWith(labels.closing)).toBe(true);

@@ -1,30 +1,29 @@
 /**
  * file: App.tsx
- * description: YYC³ SaaS 智能建站工作台主界面 — 状态编排与布局组合
+ * description: YYC³ SaaS 智能建站工作台主界面 — 状态编排、持久化与布局组合
  * author: YYC³ Team
- * version: v2.0.0
+ * version: v3.0.0
  * created: 2026-12-18
  * updated: 2026-12-18
  * status: active
- * tags: [dashboard],[website-builder],[i18n],[ui]
+ * tags: [dashboard],[website-builder],[i18n],[responsive]
  *
  * copyright: YYC³ Team
  * license: MIT
  *
- * brief: 管理行业/模板/配色/页面/功能/预览模式等状态，组合顶栏、侧栏、预览、报价与提案对话框。
+ * brief: 管理配置、币种、抽屉与提案状态，组合顶栏、侧栏、预览、报价与提案对话框。
  *
  * details:
- * - 业务数据与本地化映射位于 src/app/data/catalog.ts
- * - 报价、工期与阶段拆分复用 src/app/lib/pricing.ts 纯函数
- * - 方案导出内容由 src/app/lib/proposal.ts 纯函数生成
- * - 子视图拆分至 src/app/components/dashboard/
+ * - 业务数据位于 src/app/data/catalog.ts；报价/方案纯函数位于 src/app/lib/
+ * - 配置持久化与 URL 分享位于 src/app/lib/preferences.ts（URL ?c= 优先）
+ * - 响应式：<lg 侧栏为抽屉，<xl 主区域单列堆叠
  *
- * dependencies: react, lucide-react, ./components/dashboard/*, ./context/I18nContext, ./data/catalog, ./lib/pricing, ./lib/proposal
+ * dependencies: react, lucide-react, ./components/dashboard/*, ./context/I18nContext, ./data/catalog, ./lib/pricing, ./lib/proposal, ./lib/preferences
  * exports: default App
- * notes: 演示状态仅保存在浏览器内存，不发起上传或持久化请求。
+ * notes: 演示状态保存在浏览器 localStorage 与 URL 参数中，不发起上传请求。
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Globe, Star } from 'lucide-react';
 import { useI18n } from './context/I18nContext';
 import {
@@ -46,10 +45,20 @@ import {
 import {
   FEATURE_PRICING,
   calculateQuote,
-  formatINR,
+  formatCurrency,
+  formatCurrencyCompact,
   getTier,
+  type Currency,
 } from './lib/pricing';
 import { buildProposal } from './lib/proposal';
+import {
+  DEFAULT_CONFIG,
+  buildShareUrl,
+  clearStoredConfig,
+  loadInitialConfig,
+  writeStoredConfig,
+  type DashboardConfig,
+} from './lib/preferences';
 import { Header } from './components/dashboard/Header';
 import { Sidebar } from './components/dashboard/Sidebar';
 import { PreviewToolbar } from './components/dashboard/PreviewToolbar';
@@ -79,16 +88,44 @@ function formatGeneratedAt(locale: 'zh-CN' | 'en'): string {
 
 export default function App() {
   const { locale, t } = useI18n();
-  const [selectedIndustry, setSelectedIndustry] = useState<Industry>('Doctor');
-  const [selectedTemplate, setSelectedTemplate] = useState(1);
-  const [selectedColor, setSelectedColor] = useState<ColorTheme>('Blue');
-  const [selectedPages, setSelectedPages] = useState<Page[]>(['Home', 'About', 'Services']);
-  const [selectedFeatures, setSelectedFeatures] = useState<Feature[]>(['WhatsApp Integration', 'SEO']);
+  const [initialConfig] = useState<DashboardConfig>(() => loadInitialConfig());
+  const [selectedIndustry, setSelectedIndustry] = useState<Industry>(initialConfig.industry);
+  const [selectedTemplate, setSelectedTemplate] = useState(initialConfig.templateId);
+  const [selectedColor, setSelectedColor] = useState<ColorTheme>(initialConfig.color);
+  const [selectedPages, setSelectedPages] = useState<Page[]>(initialConfig.pages);
+  const [selectedFeatures, setSelectedFeatures] = useState<Feature[]>(initialConfig.features);
+  const [customColor, setCustomColor] = useState(initialConfig.customColor);
+  const [currency, setCurrency] = useState<Currency>(initialConfig.currency);
   const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop');
-  const [customColor, setCustomColor] = useState('#6366F1');
   const [proposalOpen, setProposalOpen] = useState(false);
   const [proposalIntent, setProposalIntent] = useState<ProposalIntent>('preview');
   const [projectStarted, setProjectStarted] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const config: DashboardConfig = {
+    version: 1,
+    industry: selectedIndustry,
+    templateId: selectedTemplate,
+    color: selectedColor,
+    customColor,
+    pages: selectedPages,
+    features: selectedFeatures,
+    currency,
+  };
+
+  useEffect(() => {
+    writeStoredConfig(config);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedIndustry, selectedTemplate, selectedColor, customColor, selectedPages, selectedFeatures, currency]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [sidebarOpen]);
 
   const togglePage = (page: Page) =>
     setSelectedPages((prev) => (prev.includes(page) ? prev.filter((item) => item !== page) : [...prev, page]));
@@ -97,6 +134,21 @@ export default function App() {
     setSelectedFeatures((prev) =>
       prev.includes(feature) ? prev.filter((item) => item !== feature) : [...prev, feature],
     );
+
+  const resetConfig = () => {
+    clearStoredConfig();
+    setSelectedIndustry(DEFAULT_CONFIG.industry);
+    setSelectedTemplate(DEFAULT_CONFIG.templateId);
+    setSelectedColor(DEFAULT_CONFIG.color);
+    setSelectedPages([...DEFAULT_CONFIG.pages]);
+    setSelectedFeatures([...DEFAULT_CONFIG.features]);
+    setCustomColor(DEFAULT_CONFIG.customColor);
+    setCurrency(DEFAULT_CONFIG.currency);
+    setProjectStarted(false);
+    if (typeof window !== 'undefined' && window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
 
   const quote = calculateQuote({
     pagesCount: selectedPages.length,
@@ -116,12 +168,13 @@ export default function App() {
       pageLabels: selectedPages.map((page) => t(PAGE_MESSAGE_KEYS[page])),
       featureItems: selectedFeatures.map((feature) => ({
         label: t(FEATURE_MESSAGE_KEYS[feature]),
-        priceLabel: formatINR(FEATURE_PRICING[feature].price),
+        priceLabel: formatCurrency(FEATURE_PRICING[feature].price, currency),
       })),
     },
     {
-      basePriceLabel: formatINR(quote.basePrice + quote.pagePrice),
-      totalPriceLabel: formatINR(quote.totalPrice),
+      basePriceLabel: formatCurrency(quote.basePrice + quote.pagePrice, currency),
+      totalPriceLabel: formatCurrency(quote.totalPrice, currency),
+      depositLabel: formatCurrency(quote.depositPrice, currency),
       approxUsdLabel: t('pricing.approxUsd', { amount: quote.approxUsd }),
       tierLabel: t(TIER_MESSAGE_KEYS[getTier(quote.totalPrice)]),
       totalDaysLabel: t('timeline.days', { days: quote.totalDays }),
@@ -140,6 +193,7 @@ export default function App() {
       features: t('proposal.features'),
       basePrice: t('proposal.basePrice'),
       total: t('proposal.total'),
+      deposit: t('proposal.deposit'),
       tier: t('proposal.tier'),
       timeline: t('proposal.timeline'),
       estimatedDelivery: t('proposal.estimatedDelivery'),
@@ -148,6 +202,11 @@ export default function App() {
     },
     formatGeneratedAt(locale),
   );
+
+  const shareUrl =
+    typeof window !== 'undefined'
+      ? buildShareUrl(`${window.location.origin}${window.location.pathname}`, config)
+      : '';
 
   const openProposal = (intent: ProposalIntent) => {
     setProposalIntent(intent);
@@ -159,11 +218,30 @@ export default function App() {
       className="flex flex-col h-screen overflow-hidden"
       style={{ background: '#0D0F17', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
     >
-      <Header />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#6366F1] focus:text-white focus:text-xs focus:font-semibold"
+      >
+        {t('a11y.skipToMain')}
+      </a>
+
+      <Header sidebarOpen={sidebarOpen} onToggleSidebar={() => setSidebarOpen((prev) => !prev)} />
 
       {/* ── Body ── */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-[60] bg-black/60 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         <Sidebar
+          open={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+          currency={currency}
+          onResetConfig={resetConfig}
           selectedIndustry={selectedIndustry}
           onSelectIndustry={setSelectedIndustry}
           selectedTemplate={selectedTemplate}
@@ -182,7 +260,11 @@ export default function App() {
         />
 
         {/* ── Main Content ── */}
-        <main className="flex-1 flex flex-col overflow-hidden" style={{ background: '#0D0F17' }}>
+        <main
+          id="main-content"
+          className="flex-1 flex flex-col overflow-hidden min-w-0"
+          style={{ background: '#0D0F17' }}
+        >
           <PreviewToolbar
             previewMode={previewMode}
             onPreviewModeChange={setPreviewMode}
@@ -193,14 +275,14 @@ export default function App() {
 
           <div
             aria-live="polite"
-            className={projectStarted ? 'px-5 py-2 text-[11px] text-[#A5B4FC] shrink-0' : 'sr-only'}
+            className={projectStarted ? 'px-4 sm:px-5 py-2 text-[11px] text-[#A5B4FC] shrink-0' : 'sr-only'}
             style={projectStarted ? { background: 'rgba(99,102,241,0.12)', borderBottom: '1px solid rgba(99,102,241,0.25)' } : undefined}
           >
             {projectStarted ? t('proposal.projectStarted') : ''}
           </div>
 
           {/* Content grid */}
-          <div className="flex-1 overflow-auto p-5 gap-5 grid" style={{ gridTemplateColumns: 'minmax(0, 1fr) 320px' }}>
+          <div className="flex-1 overflow-auto p-4 sm:p-5 gap-5 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px]">
             {/* Left: Preview */}
             <div className="flex flex-col gap-4 min-w-0">
               <div
@@ -222,16 +304,16 @@ export default function App() {
                     <div className="w-3 h-3 rounded-full bg-[#10B981]/70" />
                   </div>
                   <div
-                    aria-label={t('preview.addressBar')}
-                    className="flex-1 flex items-center gap-2 px-3 py-1 rounded-md"
+                    className="flex-1 min-w-0 flex items-center gap-2 px-3 py-1 rounded-md"
                     style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.07)' }}
                   >
-                    <Globe size={11} className="text-[#6B7094]" aria-hidden="true" />
-                    <span className="text-[11px] text-[#6B7094] font-mono">
+                    <Globe size={11} className="text-[#8A90B3] shrink-0" aria-hidden="true" />
+                    <span className="sr-only">{t('preview.addressBar')}:</span>
+                    <span className="text-[11px] text-[#8A90B3] font-mono truncate">
                       {INDUSTRY_SLUGS[selectedIndustry]}.{t('preview.domainSuffix')}
                     </span>
                   </div>
-                  <Star size={12} className="text-[#6B7094]" aria-hidden="true" />
+                  <Star size={12} className="text-[#8A90B3]" aria-hidden="true" />
                 </div>
 
                 {/* Preview frame */}
@@ -245,6 +327,7 @@ export default function App() {
                       previewMode === 'mobile'
                         ? {
                             width: '375px',
+                            maxWidth: '100%',
                             height: '667px',
                             borderRadius: '24px',
                             border: '1px solid rgba(255,255,255,0.12)',
@@ -277,12 +360,14 @@ export default function App() {
             </div>
 
             {/* Right panel */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 min-w-0">
               <TimelinePanel quote={quote} />
               <PricingPanel
                 quote={quote}
                 selectedPagesCount={selectedPages.length}
                 selectedFeatures={selectedFeatures}
+                currency={currency}
+                onCurrencyChange={setCurrency}
                 projectStarted={projectStarted}
                 onSendToClient={() => openProposal('email')}
                 onStartProject={() => setProjectStarted(true)}
@@ -297,6 +382,7 @@ export default function App() {
         open={proposalOpen}
         intent={proposalIntent}
         proposal={proposal}
+        shareUrl={shareUrl}
         onClose={() => setProposalOpen(false)}
       />
     </div>

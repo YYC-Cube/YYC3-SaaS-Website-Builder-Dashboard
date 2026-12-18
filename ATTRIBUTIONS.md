@@ -18,11 +18,11 @@ This project is built with open-source software and assets. / 本项目基于以
 
 ## Fonts / 字体
 
-- **Plus Jakarta Sans** and **DM Mono** loaded via [Google Fonts](https://fonts.google.com/) under the SIL Open Font License 1.1.
+- **Plus Jakarta Sans** and **DM Mono** are self-hosted as WOFF2 files in `public/fonts/` (latin subset), originally distributed via [Google Fonts](https://fonts.google.com/) under the SIL Open Font License 1.1. / 字体以 WOFF2 形式自托管于 `public/fonts/`（latin 子集），来源为 Google Fonts，遵循 SIL Open Font License 1.1。
 
 ## Photos / 图片
 
-- Industry hero images in the live preview are loaded from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license). / 预览区行业主视觉图来自 Unsplash，遵循 Unsplash License。
+- Industry hero images are bundled locally as WebP files in `public/yyc3-assets/` (800×400) sourced from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license); the app makes no runtime requests to Unsplash. / 预览区行业主视觉图以 800×400 WebP 形式本地打包于 `public/yyc3-assets/`，素材源自 Unsplash，遵循 Unsplash License；应用运行时不请求 Unsplash。
 
 ## Original Template / 原始模板
 

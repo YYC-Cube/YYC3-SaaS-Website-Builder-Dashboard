@@ -32,6 +32,7 @@ export interface ProposalLabels {
   features: string;
   basePrice: string;
   total: string;
+  deposit: string;
   tier: string;
   timeline: string;
   estimatedDelivery: string;
@@ -50,6 +51,7 @@ export interface ProposalSelection {
 export interface ProposalQuoteView {
   basePriceLabel: string;
   totalPriceLabel: string;
+  depositLabel: string;
   approxUsdLabel: string;
   tierLabel: string;
   totalDaysLabel: string;
@@ -101,6 +103,7 @@ export function buildProposal(
   const pricing: ProposalDetail[] = [
     { label: labels.basePrice, value: quote.basePriceLabel },
     { label: labels.total, value: quote.totalPriceLabel },
+    { label: labels.deposit, value: quote.depositLabel },
     { label: labels.tier, value: quote.tierLabel },
   ];
 
@@ -124,6 +127,7 @@ export function buildProposal(
     '',
     `${labels.basePrice}: ${quote.basePriceLabel}`,
     `${labels.total}: ${quote.totalPriceLabel} (${quote.approxUsdLabel})`,
+    `${labels.deposit}: ${quote.depositLabel}`,
     `${labels.tier}: ${quote.tierLabel}`,
     '',
     `${labels.timeline}:`,

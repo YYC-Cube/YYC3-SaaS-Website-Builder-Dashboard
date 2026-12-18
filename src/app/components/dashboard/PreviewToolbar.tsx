@@ -59,7 +59,7 @@ export function PreviewToolbar({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all"
             style={{
               background: previewMode === 'desktop' ? 'rgba(255,255,255,0.1)' : 'transparent',
-              color: previewMode === 'desktop' ? '#E8EAF0' : '#6B7094',
+              color: previewMode === 'desktop' ? '#E8EAF0' : '#8A90B3',
             }}
           >
             <Monitor size={13} aria-hidden="true" />
@@ -72,7 +72,7 @@ export function PreviewToolbar({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all"
             style={{
               background: previewMode === 'mobile' ? 'rgba(255,255,255,0.1)' : 'transparent',
-              color: previewMode === 'mobile' ? '#E8EAF0' : '#6B7094',
+              color: previewMode === 'mobile' ? '#E8EAF0' : '#8A90B3',
             }}
           >
             <Smartphone size={13} aria-hidden="true" />
@@ -82,7 +82,7 @@ export function PreviewToolbar({
 
         <div className="flex items-center gap-1.5">
           <div className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" aria-hidden="true" />
-          <span className="text-xs text-[#6B7094]">{t('preview.livePreview')}</span>
+          <span className="text-xs text-[#8A90B3]">{t('preview.livePreview')}</span>
         </div>
       </div>
 

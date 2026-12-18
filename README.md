@@ -14,7 +14,7 @@
 
 [![CI](https://github.com/YYC-Cube/YYC3-SaaS-Website-Builder-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/YYC-Cube/YYC3-SaaS-Website-Builder-Dashboard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.2.0-green.svg)](package.json)
 [![pnpm](https://img.shields.io/badge/pnpm-10.27.0-F9AD00?logo=pnpm&logoColor=white)](https://pnpm.io)
 [![i18n](https://img.shields.io/badge/i18n-@yyc3/i18n--core_3.6.1-blueviolet?logo=translate&logoColor=white)](https://www.npmjs.com/package/@yyc3/i18n-core)
 [![Language](https://img.shields.io/badge/language-zh--CN_%7C_en-brightgreen?logo=googletranslate&logoColor=white)](#)
@@ -24,7 +24,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vitest](https://img.shields.io/badge/tested_with-Vitest_5.1-6e9f18?logo=vitest&logoColor=white)](https://vitest.dev)
-[![Coverage](https://img.shields.io/badge/coverage-gated_lines_%E2%89%A570%25-6e9f18?logo=vitest&logoColor=white)](docs/04-YYC3-项目测试-审核阶段/0401-YYC3-项目测试-测试策略与质量门禁.md)
+[![Coverage](https://img.shields.io/badge/coverage-gated_lines_%E2%89%A585%25-6e9f18?logo=vitest&logoColor=white)](docs/04-YYC3-项目测试-审核阶段/0401-YYC3-项目测试-测试策略与质量门禁.md)
 
 [![Docs](https://img.shields.io/badge/docs-YYC%C2%B3_Standard-9a70ff?logo=readthedocs&logoColor=white)](docs/README.md)
 [![Contributing](https://img.shields.io/badge/contributions-welcome-ff69b4?logo=github&logoColor=white)](CONTRIBUTING.md)
@@ -42,12 +42,15 @@
 - **页面与功能勾选**：6 个页面与 7 项功能（WhatsApp 集成、预约系统、支付网关、在线客服、智能问答机器人、SEO、AEO）
 - **实时预览**：桌面端 / 移动端（375×667 设备框）两种模式，行业主视觉、文案与 CTA 本地化
 - **报价与工期**：基础价 ₹15,000（含 3 页、7 天）+ 额外页面 ₹3,000/页 + 功能加价/加期；自动判定入门版 / 专业版 / 企业版并拆分四阶段时间线
-- **方案与报价导出**：基于当前配置生成结构化方案与报价单，支持浏览器打印/另存 PDF、复制纯文本、mailto 邮件草稿，并提供「启动项目」本地状态反馈
-- **双语国际化**：默认简体中文，可切换 English，语种偏好持久化到 `localStorage`，141 个词条键中英严格对齐
-- **模块化架构**：`App.tsx` 仅保留状态编排（约 300 行），11 个 dashboard 组件 + `data/catalog.ts` + `lib/pricing.ts` + `lib/proposal.ts`
+- **方案与报价闭环**：基于当前配置生成结构化方案与报价单，支持打印/另存 PDF、复制纯文本、复制分享链接、mailto 邮件草稿与「启动项目」状态反馈
+  - **多币种与定金**：支持 INR / USD / EUR / CNY 实时换算，报价含 50% 定金；配置自动持久化到 `localStorage`，可通过 `?c=` 分享链接恢复，一键重置
+- **响应式与移动端**：`<1024px` 侧栏变为抽屉（菜单按钮 + 遮罩 + Esc 关闭），`<1280px` 主区域单列堆叠，320–1440px 无横向滚动
+- **双语国际化**：默认简体中文，可切换 English，语种偏好持久化到 `localStorage`，155 个词条键中英严格对齐
+- **模块化架构**：`App.tsx` 约 390 行仅保留状态编排，11 个 dashboard 组件 + `data/catalog.ts` + `lib/{pricing,proposal,preferences,assets}.ts`
+- **本地化资源**：6 张行业主图为本地 WebP（800×400），Plus Jakarta Sans / DM Mono 为本地 WOFF2，运行时无第三方网络请求
 - **品牌一致性**：全端 favicon / apple-touch-icon / Web App Manifest / 页面头部统一使用 `public/yyc3-icons`
-- **质量保障**：TypeScript 严格模式、Vitest 5 单元测试与覆盖率门禁（25 项，行覆盖率 ≥70%）、i18n/文档/标头校验脚本、GitHub Actions CI
-- **本地优先**：无账号、无上传、无追踪；全部配置与演示数据留在浏览器内
+- **质量保障**：TypeScript 严格模式、Vitest 5 单元测试与覆盖率门禁（50 项；语句/行 ≥85%、分支 ≥75%、函数 ≥80%）、axe-core 无障碍审计、DOM 交互测试、i18n/文档/标头校验脚本、GitHub Actions CI
+- **本地优先**：无账号、无上传、无追踪；配置保存在浏览器 `localStorage`（`yyc3-dashboard:config`），分享链接仅编码非敏感配置
 
 ## 快速开始
 
@@ -78,8 +81,8 @@ pnpm run preview       # 本地预览构建产物
 | `build` | 生产构建，读取 `.figma/make/site.json` 注入站点元信息 |
 | `typecheck` | `tsc --noEmit` |
 | `check:i18n` | 运行 `scripts/check-i18n-coverage.mjs` |
-| `check:docs` | 运行 `scripts/check-docs.mjs`（53 篇文档 + 相对链接） |
-| `check:headers` | 运行 `scripts/check-headers.mjs`（93 个源码/脚本/配置标头） |
+| `check:docs` | 运行 `scripts/check-docs.mjs`（全量文档 + 相对链接） |
+| `check:headers` | 运行 `scripts/check-headers.mjs`（源码/脚本/配置标头） |
 | `test` / `test:coverage` | `vitest run` / 带 V8 覆盖率门禁 |
 | `format` | `oxfmt` 格式化 |
 
@@ -97,8 +100,8 @@ flowchart LR
     subgraph I18n["国际化层 · @yyc3/i18n-core/browser"]
         ENGINE["I18nEngine 单例<br/>默认 zh-CN · 回退 en"]
         CTX["I18nProvider / useI18n<br/>localStorage 持久化"]
-        ZH["locales/zh-CN.ts<br/>141 keys"]
-        EN["locales/en-US.ts<br/>141 keys"]
+        ZH["locales/zh-CN.ts<br/>155 keys"]
+        EN["locales/en-US.ts<br/>155 keys"]
     end
 
     subgraph View["视图层 · App.tsx"]
@@ -172,12 +175,13 @@ flowchart TD
 | 模块 | 路径 | 职责 |
 | ---- | ---- | ---- |
 | 入口 | `index.html`、`src/main.tsx` | 页面壳、品牌图标、挂载 `I18nProvider` 与 `App` |
-| 主界面 | `src/app/App.tsx` | 状态编排与布局组合（约 304 行） |
+| 主界面 | `src/app/App.tsx` | 状态编排、持久化、分享与布局组合（约 390 行） |
 | 视图组件 | `src/app/components/dashboard/` | Header、Sidebar、PreviewToolbar、WebsitePreview、TimelinePanel、PricingPanel、StatsGrid、ConfigurationSummary、ProposalDialog 等 11 个组件 |
 | 领域目录 | `src/app/data/catalog.ts` | 行业 / 模板 / 配色 / 页面 / 功能 / 统计目录与本地化键映射 |
 | 国际化 | `src/i18n/`、`src/app/context/I18nContext.tsx` | 引擎单例、141 键词条表、语种切换与持久化 |
 | 计价逻辑 | `src/app/lib/pricing.ts` | 报价、工期、档位与时间线纯函数（单测覆盖） |
 | 方案生成 | `src/app/lib/proposal.ts` | 结构化方案文档、纯文本摘要与 mailto 链接纯函数（单测覆盖） |
+| 偏好与分享 | `src/app/lib/preferences.ts` | 配置默认值、校验清洗、localStorage 持久化与 URL 分享编解码（单测覆盖） |
 | 基础 UI | `src/app/components/ui/` | shadcn 风格基础组件库（可复用） |
 | 品牌资源 | `public/yyc3-icons/`、`public/manifest.webmanifest` | 全端图标与 PWA 清单 |
 
@@ -193,6 +197,8 @@ flowchart TD
 ├── public/
 │   ├── yyc3-family.png             # README 顶图（1800×450 原尺寸）
 │   ├── manifest.webmanifest        # PWA 清单
+│   ├── yyc3-assets/                # 本地化行业主图（WebP 800×400）
+│   ├── fonts/                      # 本地化字体（WOFF2，SIL OFL 1.1）
 │   └── yyc3-icons/                 # 全端品牌图标
 ├── scripts/
 │   ├── check-docs.mjs
@@ -201,10 +207,10 @@ flowchart TD
 ├── src/
 │   ├── main.tsx
 │   ├── app/
-│   │   ├── App.tsx                     # 状态编排与布局组合（约 304 行）
+│   │   ├── App.tsx                     # 状态编排、持久化与布局组合（约 390 行）
 │   │   ├── context/I18nContext.tsx
 │   │   ├── data/catalog.ts             # 领域目录与词条键映射
-│   │   ├── lib/{pricing,proposal,assets}.ts
+│   │   ├── lib/{pricing,proposal,preferences,assets}.ts
 │   │   ├── components/dashboard/       # 11 个业务视图组件
 │   │   └── components/{ui,figma}/
 │   ├── i18n/{index.ts,locales/}
@@ -231,7 +237,7 @@ flowchart TD
 
 - 依赖：`@yyc3/i18n-core@3.6.1`（从 `/browser` 子路径导入，避免 Node 内置模块进入浏览器构建）
 - 默认语种：`zh-CN`；支持 `zh-CN` / `en`；回退语种：`en`
-- 词条：`src/i18n/locales/zh-CN.ts` 与 `en-US.ts` 各 141 个键，按界面区域划分命名空间，支持 `{placeholder}` 插值
+- 词条：`src/i18n/locales/zh-CN.ts` 与 `en-US.ts` 各 155 个键，按界面区域划分命名空间，支持 `{placeholder}` 插值
 - 状态：`I18nProvider` 暴露 `useI18n()` → `{ locale, t, setLocale, isZh }`；语种写入 `localStorage['yyc3-dashboard:locale']` 并同步 `<html lang>`
 - 校验：`pnpm run check:i18n` 校验键一致、占位符一致、源码引用存在与硬编码提示
 
@@ -242,7 +248,7 @@ flowchart TD
 | 分组 | 徽章 | 数据口径 / 链接 |
 | ---- | ---- | ---- |
 | 项目状态 | CI、License、Version、pnpm、i18n、Language | CI 取自 `main` 分支 `ci.yml` 最近一次运行结论；许可证指向 `LICENSE`；版本指向 `package.json`；i18n 指向 npm 包页面 |
-| 技术栈与质量 | React、Vite、TypeScript、Tailwind CSS、Vitest、Coverage | 版本对应 `package.json`；Coverage 为门禁口径（语句/行 ≥70%、分支 ≥65%、函数 ≥57%），非线上实测覆盖率，链接指向测试策略文档 |
+| 技术栈与质量 | React、Vite、TypeScript、Tailwind CSS、Vitest、Coverage | 版本对应 `package.json`；Coverage 为门禁口径（语句/行 ≥85%、分支 ≥75%、函数 ≥80%），非线上实测覆盖率，链接指向测试策略文档 |
 | 社区与文档 | Docs、Contributing、Code of Conduct、Security Policy | 分别指向 `docs/README.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md` |
 
 > 所有徽章链接均为仓库相对文件或可访问的公开页面；Coverage 徽章明确标注门禁阈值口径，其余徽章均为可核实的版本、状态或链接。
@@ -267,6 +273,7 @@ flowchart TD
 | [安全政策与合规清单](docs/07-YYC3-项目合规-安全保障/0701-YYC3-项目合规-安全政策与合规清单.md) | 安全设计、隐私边界与开源合规核查 |
 | [会话日志（首次全局审核）](docs/logs/2026-12-18-全局审核与CI修复-会话日志.md) | 2026-12-18 全局审核与 CI 修复留痕 |
 | [会话日志（遗留闭环与行业对标）](docs/logs/2026-12-18-遗留闭环与行业对标-会话日志.md) | 依赖治理、功能闭环、标头标尾统一与行业对标留痕 |
+| [会话日志（全局收尾闭环）](docs/logs/2026-12-18-全局收尾闭环-会话日志.md) | 响应式、资源本地化、无障碍、交互测试与 Phase 1 收尾留痕 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 
 ## 贡献指南
@@ -277,7 +284,8 @@ flowchart TD
 
 - 纯前端演示应用：无账号、无后端、无上传、无追踪，配置与报价数据留在浏览器内
 - 仅 `localStorage` 保存语种偏好（`yyc3-dashboard:locale`）
-- 外部网络请求仅限 Unsplash 公开图片与 Google Fonts 样式表；详见 [SECURITY.md](SECURITY.md) 与 [安全合规清单](docs/07-YYC3-项目合规-安全保障/0701-YYC3-项目合规-安全政策与合规清单.md)
+- 运行时无第三方网络请求：行业主图（`public/yyc3-assets`，WebP）与字体（`public/fonts`，WOFF2）均已本地化
+- 配置保存于 `localStorage`（`yyc3-dashboard:config`），分享链接仅将非敏感配置编码到 URL `?c=` 参数，不上传服务器；详见 [SECURITY.md](SECURITY.md) 与 [安全合规清单](docs/07-YYC3-项目合规-安全保障/0701-YYC3-项目合规-安全政策与合规清单.md)
 
 ## 许可证
 
@@ -311,10 +319,13 @@ Built with **React 18 + Vite 6 + TypeScript 5.9 + Tailwind CSS 4**, powered by *
 - **Live preview**: desktop and mobile (375×667 device frame) modes with localized hero copy and CTAs
 - **Quote & timeline**: base price ₹15,000 (3 pages, 7 days) + ₹3,000 per extra page + feature surcharges; automatic Starter / Pro / Enterprise tier and four-phase timeline
 - **Proposal & quote export**: builds a structured proposal from the current configuration with print/Save as PDF, clipboard copy, mailto draft, and a local "Start Project" status
-- **Bilingual i18n**: Simplified Chinese by default, switchable to English, persisted to `localStorage`; 141 keys with strict zh/en parity
-- **Modular architecture**: `App.tsx` keeps only state orchestration (~304 lines), with 11 dashboard components plus `data/catalog.ts`, `lib/pricing.ts` and `lib/proposal.ts`
+- **Proposal & quote closure**: export a structured proposal with print/Save as PDF, clipboard copy, share link (`?c=`), mailto draft and local project-start state; multi-currency quote (INR/USD/EUR/CNY), 50% deposit, persisted configuration and one-click reset
+- **Responsive & mobile**: sidebar turns into a drawer below 1024px (menu button, overlay, Escape), single-column layout below 1280px, no horizontal overflow from 320px to 1440px
+- **Bilingual i18n**: Simplified Chinese by default, switchable to English, persisted to `localStorage`; 155 keys with strict zh/en parity
+- **Modular architecture**: `App.tsx` keeps state orchestration and persistence (~390 lines), with 11 dashboard components plus `data/catalog.ts` and `lib/{pricing,proposal,preferences,assets}.ts`
+- **Localized assets**: six hero images as local WebP (800×400) and self-hosted WOFF2 fonts; zero third-party runtime network requests
 - **Brand consistency**: favicon, apple-touch-icon, Web App Manifest and in-app header all use `public/yyc3-icons`
-- **Quality gates**: TypeScript strict mode, Vitest 5 with coverage thresholds (25 tests, lines ≥70%), i18n/docs/headers check scripts, GitHub Actions CI
+- **Quality gates**: TypeScript strict mode, Vitest 5 with coverage thresholds (50 tests; statements/lines ≥85%, branches ≥75%, functions ≥80%), axe-core accessibility audit, DOM interaction tests, i18n/docs/headers check scripts, GitHub Actions CI
 - **Local-first**: no accounts, uploads, or tracking; all configuration and demo data stay in the browser
 
 ### Quick Start
@@ -349,16 +360,17 @@ The Chinese section above contains the full Mermaid architecture diagram, intera
 | Main UI | `src/app/App.tsx` | State orchestration and layout composition (~304 lines) |
 | Dashboard views | `src/app/components/dashboard/` | 11 components: Header, Sidebar, PreviewToolbar, WebsitePreview, TimelinePanel, PricingPanel, StatsGrid, ConfigurationSummary, ProposalDialog and more |
 | Catalog | `src/app/data/catalog.ts` | Domain option catalogs and localization key maps |
-| i18n | `src/i18n/`, `src/app/context/I18nContext.tsx` | Engine singleton, 141-key locale tables, switching and persistence |
+| i18n | `src/i18n/`, `src/app/context/I18nContext.tsx` | Engine singleton, 155-key locale tables, switching and persistence |
 | Pricing | `src/app/lib/pricing.ts` | Pure functions for quotes, delivery days, tiers and timeline (unit tested) |
 | Proposal | `src/app/lib/proposal.ts` | Pure functions for structured proposals, plain-text summaries and mailto links |
+| Preferences & share | `src/app/lib/preferences.ts` | Defaults, validation, localStorage persistence and URL share encoding |
 | UI kit | `src/app/components/ui/` | shadcn-style reusable primitives |
 | Brand assets | `public/yyc3-icons/`, `public/manifest.webmanifest` | Cross-platform icons and PWA manifest |
 
 ### Internationalization
 
 - Default locale `zh-CN`, supported locales `zh-CN` / `en`, fallback `en`
-- Locale tables: `src/i18n/locales/zh-CN.ts` and `en-US.ts` (141 keys each, `{placeholder}` interpolation)
+- Locale tables: `src/i18n/locales/zh-CN.ts` and `en-US.ts` (155 keys each, `{placeholder}` interpolation)
 - `I18nProvider` exposes `useI18n()` → `{ locale, t, setLocale, isZh }`; preference stored in `localStorage['yyc3-dashboard:locale']` and synced to `<html lang>`
 - `pnpm run check:i18n` enforces key parity, placeholder parity and source key references
 

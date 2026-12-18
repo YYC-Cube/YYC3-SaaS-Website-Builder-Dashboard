@@ -16,7 +16,7 @@
  * details:
  * - 覆盖率提供者使用 @vitest/coverage-v8，输出 text 与 lcov 报告
  * - 排除测试文件、词条数据与第三方 shadcn UI 基础库
- * - 阈值以当前实际覆盖率为基线，后续随测试补充逐步提升
+ * - 阈值：语句/行 ≥85%、分支 ≥75%、函数 ≥80%（DOM 交互测试与 axe 审计纳入后设定）
  *
  * dependencies: vitest, @vitest/coverage-v8
  * exports: default config
@@ -48,10 +48,10 @@ export default defineConfig({
         'src/vite-env.d.ts',
       ],
       thresholds: {
-        lines: 70,
-        functions: 57,
-        statements: 70,
-        branches: 65,
+        lines: 85,
+        functions: 80,
+        statements: 85,
+        branches: 75,
       },
     },
   },

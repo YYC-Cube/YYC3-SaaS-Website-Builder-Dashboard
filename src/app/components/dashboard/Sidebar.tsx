@@ -19,7 +19,7 @@
  */
 
 import { useRef, useState } from 'react';
-import { Check, LayoutGrid, ChevronRight } from 'lucide-react';
+import { Check, LayoutGrid, ChevronRight, RotateCcw, X } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
 import {
   INDUSTRY_MESSAGE_KEYS,
@@ -38,11 +38,15 @@ import {
   type Feature,
   type SidebarSection,
 } from '../../data/catalog';
-import { FEATURE_PRICING, formatINRCompact } from '../../lib/pricing';
+import { FEATURE_PRICING, formatCurrencyCompact, type Currency } from '../../lib/pricing';
 import { SectionHeader } from './SectionHeader';
 import { TemplateThumbnail } from './TemplateThumbnail';
 
 export interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+  currency: Currency;
+  onResetConfig: () => void;
   selectedIndustry: Industry;
   onSelectIndustry: (industry: Industry) => void;
   selectedTemplate: number;
@@ -58,6 +62,10 @@ export interface SidebarProps {
 }
 
 export function Sidebar({
+  open,
+  onClose,
+  currency,
+  onResetConfig,
   selectedIndustry,
   onSelectIndustry,
   selectedTemplate,
@@ -88,14 +96,29 @@ export function Sidebar({
 
   return (
     <aside
+      id="app-sidebar"
       aria-label={t('sidebar.industry')}
-      className="flex flex-col overflow-y-auto shrink-0"
+      className={`fixed top-14 bottom-0 left-0 z-[70] w-64 max-w-[85vw] flex flex-col overflow-y-auto shrink-0 transition-transform duration-300 lg:static lg:top-auto lg:bottom-auto lg:z-auto lg:translate-x-0 lg:transition-none ${
+        open ? 'translate-x-0' : '-translate-x-full'
+      }`}
       style={{
-        width: '256px',
         background: '#0A0C13',
         borderRight: '1px solid rgba(255,255,255,0.06)',
       }}
     >
+      <div className="lg:hidden flex items-center justify-between px-3 pt-3 pb-1">
+        <span className="text-[11px] font-semibold tracking-widest uppercase text-[#9DA3C0]">
+          {t('common.productName')}
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t('sidebar.close')}
+          className="p-1.5 rounded-lg hover:bg-white/5 transition-colors"
+        >
+          <X size={15} className="text-[#C5C8D8]" aria-hidden="true" />
+        </button>
+      </div>
       <div className="flex-1 p-3 space-y-1">
         {/* Industry */}
         <SectionHeader
@@ -123,7 +146,7 @@ export function Sidebar({
                       border: `1px solid ${active ? ind.color + '55' : 'rgba(255,255,255,0.06)'}`,
                     }}
                   >
-                    <span style={{ color: active ? ind.color : '#6B7094' }}>
+                    <span style={{ color: active ? ind.color : '#8A90B3' }}>
                       <Icon size={15} aria-hidden="true" />
                     </span>
                     <span className="text-[11px] font-medium" style={{ color: active ? '#E8EAF0' : '#9DA3C0' }}>
@@ -250,7 +273,7 @@ export function Sidebar({
                       border: `1px solid ${active ? 'rgba(99,102,241,0.4)' : 'rgba(255,255,255,0.06)'}`,
                     }}
                   >
-                    <span style={{ color: active ? '#A5B4FC' : '#6B7094' }}>
+                    <span style={{ color: active ? '#A5B4FC' : '#8A90B3' }}>
                       <Icon size={13} aria-hidden="true" />
                     </span>
                     <span className="text-[11px] font-medium" style={{ color: active ? '#E8EAF0' : '#9DA3C0' }}>
@@ -297,15 +320,15 @@ export function Sidebar({
                       className="w-5 h-5 rounded-md flex items-center justify-center shrink-0"
                       style={{ background: active ? 'rgba(99,102,241,0.3)' : 'rgba(255,255,255,0.06)' }}
                     >
-                      <span style={{ color: active ? '#A5B4FC' : '#6B7094' }}>
+                      <span style={{ color: active ? '#A5B4FC' : '#8A90B3' }}>
                         <Icon size={14} aria-hidden="true" />
                       </span>
                     </div>
                     <span className="text-[11px] font-medium flex-1 text-left" style={{ color: active ? '#E8EAF0' : '#9DA3C0' }}>
                       {label}
                     </span>
-                    <span className="text-[9px] font-mono" style={{ color: active ? '#6366F1' : '#4A4F6A' }}>
-                      +{formatINRCompact(featurePricing.price)}
+                    <span className="text-[9px] font-mono" style={{ color: active ? '#6366F1' : '#7E84A6' }}>
+                      +{formatCurrencyCompact(featurePricing.price, currency)}
                     </span>
                   </button>
                 );
@@ -315,8 +338,16 @@ export function Sidebar({
         )}
       </div>
 
-      {/* Sidebar bottom: project count */}
-      <div className="p-3 border-t border-white/5">
+      {/* Sidebar bottom: reset config + project count */}
+      <div className="p-3 border-t border-white/5 space-y-2">
+        <button
+          type="button"
+          onClick={onResetConfig}
+          className="w-full flex items-center gap-2 px-2 py-2 rounded-lg hover:bg-white/5 transition-colors"
+        >
+          <RotateCcw size={13} className="text-[#8A90B3]" aria-hidden="true" />
+          <span className="text-[11px] text-[#C5C8D8]">{t('header.resetConfig')}</span>
+        </button>
         <button
           type="button"
           aria-label={t('sidebar.activeProjectsAria')}
@@ -325,7 +356,7 @@ export function Sidebar({
         >
           <LayoutGrid size={13} className="text-[#6366F1]" aria-hidden="true" />
           <span className="text-[11px] text-[#9DA3C0]">{t('sidebar.activeProjects')}</span>
-          <ChevronRight size={11} className="ml-auto text-[#6B7094]" aria-hidden="true" />
+          <ChevronRight size={11} className="ml-auto text-[#8A90B3]" aria-hidden="true" />
         </button>
       </div>
     </aside>
