@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, 代码语法, 质量检测, TypeScript, ESLint, 闭环]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,qa-engineers,devops
 complexity: intermediate

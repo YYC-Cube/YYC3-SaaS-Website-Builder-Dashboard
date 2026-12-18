@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, 深度审核, 性能优化, 性能基准]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,architects,stakeholders
 complexity: advanced

@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, 测试用例, 单元测试, 集成测试, E2E, 覆盖率, 闭环]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,qa-engineers,test-managers
 complexity: advanced

@@ -1,0 +1,24 @@
+{
+  "name": "YYC³ SaaS Website Builder Dashboard",
+  "short_name": "YYC³ Builder",
+  "description": "面向代理机构与销售团队的智能建站工作台：按行业选择模板、配色、页面与功能，实时预览并生成报价方案。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0F17",
+  "theme_color": "#0D0F17",
+  "icons": [
+    {
+      "src": "/yyc3-icons/web/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/yyc3-icons/web/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

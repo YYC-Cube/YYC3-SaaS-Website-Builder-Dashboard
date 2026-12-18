@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, 测试框架, Vitest, Playwright, CI/CD, 工具链, 闭环]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,devops,qa-engineers
 complexity: advanced

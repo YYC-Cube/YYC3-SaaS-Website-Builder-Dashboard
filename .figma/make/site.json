@@ -1,5 +1,7 @@
 {
-  "description": "Empower agencies and sales teams to build, customize, and preview professional websites with tailored templates, features, and instant proposals.",
+  "title": "YYC³ SaaS Website Builder Dashboard",
+  "language": "zh-CN",
+  "description": "YYC³ SaaS 智能建站工作台 — 面向代理机构与销售团队，按行业选择模板、配色、页面与功能，实时预览并生成报价方案。",
   "robots": {
     "index": false
   },

@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, 智能验收, AI赋能, LLM, 代码审查, 智能测试]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,ai-engineers,qa-engineers,architects
 complexity: advanced

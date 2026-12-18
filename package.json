@@ -1,12 +1,30 @@
 {
-  "name": "@figma/my-make-file",
+  "name": "yyc3-saas-website-builder-dashboard",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
+  "description": "YYC³ SaaS Website Builder Dashboard — 智能建站工作台（React + Vite + Tailwind CSS）",
+  "license": "MIT",
+  "keywords": [
+    "yyc3",
+    "saas",
+    "website-builder",
+    "dashboard",
+    "react",
+    "vite",
+    "tailwindcss",
+    "i18n"
+  ],
+  "packageManager": "pnpm@10.27.0",
   "scripts": {
-    "build": "vite build --config vite.figma.config.ts",
     "dev": "vite --config vite.figma.config.ts",
+    "build": "vite build --config vite.figma.config.ts",
     "preview": "vite preview --config vite.figma.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:i18n": "node scripts/check-i18n-coverage.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
     "format": "oxfmt"
   },
   "dependencies": {
@@ -41,6 +59,7 @@
     "@radix-ui/react-toggle-group": "1.1.2",
     "@radix-ui/react-toggle": "1.1.2",
     "@radix-ui/react-tooltip": "1.1.8",
+    "@yyc3/i18n-core": "3.6.1",
     "canvas-confetti": "1.9.4",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -77,7 +96,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "oxfmt": "^0.2.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "3.2.7"
   },
   "peerDependencies": {
     "react": "18.3.1",

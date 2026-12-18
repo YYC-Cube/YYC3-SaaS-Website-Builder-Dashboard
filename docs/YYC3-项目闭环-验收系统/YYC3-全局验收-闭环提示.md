@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, prompt, workflow, closure]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,qa-engineers,ai-tutors
 complexity: basic

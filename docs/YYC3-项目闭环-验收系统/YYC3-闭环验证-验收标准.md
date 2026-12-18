@@ -8,7 +8,7 @@ created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, 闭环验证, 全链路, 追溯机制, 质量闭环, 持续改进]
-category: acceptance
+category: project
 language: zh-CN
 audience: developers,qa-engineers,project-managers,devops
 complexity: advanced
