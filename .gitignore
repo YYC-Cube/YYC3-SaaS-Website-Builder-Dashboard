@@ -13,7 +13,7 @@ vite.config.*.timestamp-*
 __figma__entrypoint__.ts
 .tmp-*
 
-logs/
+/logs/
 *.log
 /.figma/design-context/
 # Platform-managed agentplat state, not project source. In the
