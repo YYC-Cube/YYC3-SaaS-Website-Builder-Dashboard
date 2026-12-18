@@ -4,6 +4,19 @@ All notable changes to YYC3-SaaS-Website-Builder-Dashboard are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). / 格式遵循 Keep a Changelog，版本号遵循语义化版本。
 
+## [1.3.1] - 2026-12-18
+
+### Fixed / 修复
+
+- 修复 CI 工作流 `ci.yml` 重复 `jobs:` 定义导致的解析失败（workflow file issue），恢复 CI 门禁运行
+- 修正 CodeQL Action 引用 SHA（`codeql-bundle-v2.27.7` 解析为真实提交），消除 "unable to resolve action" 失败
+
+### Changed / 变更
+
+- 回滚演练完成双向验证：不存在的 `v1.2.0` 标签被白名单拒绝；SHA `0bbc6db` 回滚重放成功（线上指纹回退后经 `v1.3.1` 重发恢复）
+- 发现并记录 GitHub Pages 对同一 SHA 的重复 artifact 部署不更新服务端 index 的行为；恢复流程为「新提交 + 新 tag」重发（已沉淀至 0005 报告与第四轮日志）
+- PR 标题门禁负向实测：PR #18（`bad title no type`）被 `PR title (Conventional Commits)` 判 FAILURE（探针已关闭删支）
+
 ## [1.3.0] - 2026-12-18
 
 ### Added / 新增

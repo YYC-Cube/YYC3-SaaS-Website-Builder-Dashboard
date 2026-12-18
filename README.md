@@ -14,7 +14,7 @@
 
 [![CI](https://github.com/YYC-Cube/YYC3-SaaS-Website-Builder-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/YYC-Cube/YYC3-SaaS-Website-Builder-Dashboard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.0-green.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-green.svg)](package.json)
 [![pnpm](https://img.shields.io/badge/pnpm-10.27.0-F9AD00?logo=pnpm&logoColor=white)](https://pnpm.io)
 [![i18n](https://img.shields.io/badge/i18n-@yyc3/i18n--core_3.6.1-blueviolet?logo=translate&logoColor=white)](https://www.npmjs.com/package/@yyc3/i18n-core)
 [![Language](https://img.shields.io/badge/language-zh--CN_%7C_en-brightgreen?logo=googletranslate&logoColor=white)](#)
