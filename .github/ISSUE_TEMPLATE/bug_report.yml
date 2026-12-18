@@ -1,0 +1,40 @@
+name: Bug Report / 缺陷报告
+description: 报告一个可复现的问题 / Report a reproducible problem
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象 / What happened
+      description: 预期 vs 实际 / Expected vs actual behavior
+      placeholder: 预期…实际…
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 http://localhost:8443
+        2. 选择行业 …
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境 / Environment
+      description: 浏览器、OS、Node/pnpm 版本、语种
+      placeholder: Chrome 143 / macOS 15 / Node 22 / zh-CN
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 截图或控制台输出 / Screenshots or console output
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查 / Pre-checks
+      options:
+        - label: 我已搜索现有 Issue，无重复 / I searched existing issues
+          required: true

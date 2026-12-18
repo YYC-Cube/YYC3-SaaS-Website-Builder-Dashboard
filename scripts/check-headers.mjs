@@ -49,15 +49,21 @@ const targets = new Set();
 for (const file of collectFiles(path.join(ROOT, 'src'), ['.ts', '.tsx', '.css'])) {
   targets.add(file);
 }
+for (const file of collectFiles(path.join(ROOT, 'e2e'), ['.ts', '.tsx'])) {
+  targets.add(file);
+}
 for (const file of collectFiles(path.join(ROOT, 'scripts'), ['.mjs', '.js'])) {
+  targets.add(file);
+}
+for (const file of collectFiles(path.join(ROOT, '.github', 'workflows'), ['.yml'])) {
   targets.add(file);
 }
 for (const relative of [
   'vite.config.ts',
   'vitest.config.ts',
+  'playwright.config.ts',
   'postcss.config.mjs',
   'index.html',
-  '.github/workflows/ci.yml',
   '.github/dependabot.yml',
   '.mise.toml',
   'pnpm-workspace.yaml',

@@ -1,0 +1,119 @@
+# ============================================================
+# YYC³ 部署回滚（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+# 万象归元于云枢 | 深栈智启新纪元
+# ============================================================
+# 手动触发：按 git 标签（推荐）或完整 40 位 SHA 回滚 Pages 部署。
+# 回滚仅重放历史构建，不修改源码历史；保留完整审计。
+# ============================================================
+
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: '回滚目标：git 标签（如 v1.2.0）或完整 40 位 SHA'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate rollback target
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+      ref: ${{ inputs.ref }}
+    steps:
+      - name: Resolve and validate ref
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLLBACK_REF: ${{ inputs.ref }}
+        run: |
+          set -e
+          # 仅接受 ^v?[0-9]+\.[0-9]+\.[0-9]+$ 标签或 40 位十六进制 SHA，防注入
+          if echo "${ROLLBACK_REF}" | grep -EqE '^v?[0-9]+\.[0-9]+\.[0-9]+$'; then
+            SHA=$(git ls-remote --tags "https://github.com/${GITHUB_REPOSITORY}.git" "refs/tags/${ROLLBACK_REF}" | head -n1 | cut -f1)
+            if [ -z "${SHA}" ]; then
+              echo "::error::标签 ${ROLLBACK_REF} 不存在"
+              exit 1
+            fi
+          elif echo "${ROLLBACK_REF}" | grep -EqE '^[0-9a-f]{40}$'; then
+            SHA="${ROLLBACK_REF}"
+          else
+            echo "::error::仅接受语义化版本标签（如 v1.2.0）或完整 40 位 SHA"
+            exit 1
+          fi
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "回滚目标：${ROLLBACK_REF} → ${SHA}"
+
+  build:
+    name: Rebuild target revision
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout target revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+          lfs: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production bundle
+        run: pnpm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy rolled-back bundle
+    needs: [validate, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Rollback summary
+        env:
+          ROLLBACK_REF: ${{ needs.validate.outputs.ref }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          {
+            echo "## 回滚完成 / Rollback complete"
+            echo "- 目标：\`${ROLLBACK_REF}\`（${{ needs.validate.outputs.sha }}）"
+            echo "- 部署：${PAGE_URL}"
+            echo "- 后续：请运行 uptime.yml workflow 验证探测恢复，并关闭对应告警 Issue。"
+          } >> "$GITHUB_STEP_SUMMARY"

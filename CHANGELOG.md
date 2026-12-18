@@ -4,6 +4,27 @@ All notable changes to YYC3-SaaS-Website-Builder-Dashboard are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). / 格式遵循 Keep a Changelog，版本号遵循语义化版本。
 
+## [1.3.0] - 2026-12-18
+
+### Added / 新增
+
+- 全链路生产闭环（`docs/00-…/0005` 评估报告 + 第四轮日志）：
+  - 评审治理：Conventional Commits PR 标题检查（CI `lint-pr` 作业，Action SHA 固定）、PR 模板、CODEOWNERS、Bug/Feature Issue 模板
+  - 集成测试：Playwright 1.66.1 E2E（`e2e/smoke.spec.ts` 10 用例，生产构建预览运行；独立 `e2e.yml` 作业含浏览器版本键缓存、workers:1、失败上传报告）
+  - 安全扫描：CI `pnpm audit --prod` 门禁 + CodeQL 工作流（javascript-typescript，月度 + 变更）
+  - 部署：`deploy.yml` — main → GitHub Pages staging Environment + 部署后 Lighthouse CI 断言（LCP ≤2500ms / CLS ≤0.1 / TBT ≤300ms error 级）；tag v\* → production Environment + 自动 GitHub Release；Pages 启用 workflow 构建模式（HTTPS 强制）
+  - 监控告警：`uptime.yml` 每 30 分钟探测 5 关键路径，失败自动创建 `uptime-alert` Issue（去重）并在恢复时自动关闭
+  - 故障回滚：`rollback.yml` 仅接受语义化标签或 40 位 SHA（白名单校验防 ref 注入），重建目标版本并重放 Pages 部署（v1.2.0 回滚演练通过）
+  - RUM 桩：`src/app/lib/vitals.ts` 基于 web-vitals 6 动态加载（独立 chunk 9.6 KB / gzip 3.58 KB，仅生产且配置端点时启用），sendBeacon + fetch keepalive 双通道，静默降级
+- `.gitignore` 增加 Playwright 测试产物与临时 Lighthouse 配置
+- vitals 单测 5 项（jsdom + stubEnv PROD + mock web-vitals）
+
+### Changed / 变更
+
+- 版本号 1.3.0；`tsconfig.json` 纳入 e2e 与 playwright 配置的类型检查
+- `check:headers` 范围扩展至 e2e 目录、playwright.config.ts 与全部工作流（107 个文件）
+- 单元测试 55 项（新增 RUM 5 项）；覆盖率语句 88.14% / 分支 80.36% / 函数 85.33% / 行 90.78%
+
 ## [1.2.0] - 2026-12-18
 
 ### Added / 新增

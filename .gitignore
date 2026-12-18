@@ -3,6 +3,9 @@ dist/
 build/
 .cache/
 coverage/
+test-results/
+playwright-report/
+lighthouserc.ci.json
 .env*
 .vite/
 .DS_Store

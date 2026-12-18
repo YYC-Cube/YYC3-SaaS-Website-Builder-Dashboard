@@ -1,0 +1,19 @@
+# CODEOWNERS — YYC³
+# 默认所有者：仓库所有者 / Default owner: repository owner
+* @YYC-Cube
+
+# 关键门禁与流水线 / Critical gates & pipelines
+/.github/workflows/ @YYC-Cube
+/scripts/ @YYC-Cube
+/package.json @YYC-Cube
+/pnpm-lock.yaml @YYC-Cube
+
+# 国际化与品牌资源 / i18n & brand assets
+/src/i18n/ @YYC-Cube
+/public/yyc3-icons/ @YYC-Cube
+/public/fonts/ @YYC-Cube
+/public/yyc3-assets/ @YYC-Cube
+
+# 领域逻辑（报价/方案/偏好）/ Domain logic
+/src/app/lib/ @YYC-Cube
+/src/app/data/ @YYC-Cube

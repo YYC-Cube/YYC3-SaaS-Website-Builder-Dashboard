@@ -1,0 +1,91 @@
+# ============================================================
+# YYC³ 可用性监控（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+# 万象归元于云枢 | 深栈智启新纪元
+# ============================================================
+# 定时探测部署站点可用性与关键资源；连续失败创建 Issue 告警。
+# ============================================================
+
+name: Uptime
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Probe deployed site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe site availability and key assets
+        id: probe
+        env:
+          SITE_URL: ${{ vars.PAGES_URL || 'https://yyc-cube.github.io/YYC3-SaaS-Website-Builder-Dashboard/' }}
+        run: |
+          set +e
+          summary=""
+          ok=1
+          for path in "/" "/manifest.webmanifest" "/yyc3-assets/hero-doctor.webp" "/fonts/plus-jakarta-sans-latin.woff2" "/yyc3-icons/web/favicon-32.png"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -L "${SITE_URL%/}${path}")
+            echo "GET ${path} -> ${code}"
+            summary="${summary}\`${path}\` → \`${code}\`" # shellcheck disable=SC2034
+            if [ "${code}" != "200" ]; then ok=0; fi
+          done
+          {
+            echo "ok=${ok}"
+            echo "summary<<EOF"
+            echo "${summary}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          [ "${ok}" = "1" ]
+
+      - name: Check for existing open alert issue
+        if: failure()
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT=$(gh issue list --state open --label uptime-alert --json number --jq 'length')
+          echo "count=${COUNT}" >> "$GITHUB_OUTPUT"
+
+      - name: Create alert issue on failure
+        if: failure() && steps.existing.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.PAGES_URL || 'https://yyc-cube.github.io/YYC3-SaaS-Website-Builder-Dashboard/' }}
+          PROBE_SUMMARY: ${{ steps.probe.outputs.summary }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "🚨 站点可用性告警 / Uptime alert ($(date -u +'%Y-%m-%d %H:%M UTC'))" \
+            --label uptime-alert \
+            --body "探测目标：${SITE_URL}
+
+          探测结果：
+          ${PROBE_SUMMARY}
+
+          运行记录：${RUN_URL}
+
+          处置建议：
+          1. 查看最近 Deploy / CI 运行是否失败
+          2. 如部署损坏，执行 rollback.yml 回滚至上一可用标签
+          3. 恢复后关闭本 Issue"
+
+      - name: Auto-close resolved alert issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list --state open --label uptime-alert --json number --jq '.[].number' | while read -r n; do
+            gh issue close "$n" --comment "✅ 探测恢复正常（$(date -u +'%Y-%m-%d %H:%M UTC')），自动关闭告警。"
+          done
