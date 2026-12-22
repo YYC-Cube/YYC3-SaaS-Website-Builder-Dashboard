@@ -33,5 +33,8 @@
     "vite.figma.config.ts",
     "e2e",
     "playwright.config.ts"
+  ],
+  "exclude": [
+    "src/app/components/ui/chart.tsx"
   ]
 }
