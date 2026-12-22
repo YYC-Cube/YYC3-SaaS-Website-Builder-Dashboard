@@ -30,6 +30,7 @@
 [![Contributing](https://img.shields.io/badge/contributions-welcome-ff69b4?logo=github&logoColor=white)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/code_of_conduct-Contributor_Covenant_2.1-blue?logo=opencollective&logoColor=white)](CODE_OF_CONDUCT.md)
 [![Security Policy](https://img.shields.io/badge/security-policy-critical?logo=ossec&logoColor=white)](SECURITY.md)
+[![Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen)](./vitest.config.ts) <!-- yyc3:coverage-badge -->
 
 面向代理机构与销售团队的 SaaS 网站搭建工作台（社区版）：按行业选择模板、配色主题、页面与功能，实时预览生成的站点效果，并即时计算报价、交付工期与项目阶段，用于生成方案与报价单。
 
