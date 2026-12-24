@@ -126,6 +126,15 @@ pnpm run build         # 生产构建（vite.figma.config.ts）
 | v1.1.0 | 2026-12-18 | 补录行业对标与生产演进评估（0004）、第二轮会话日志，更新质量门禁为 check:headers + test:coverage | YYC³ Team |
 | v1.0.0 | 2026-12-18 | 建立项目文档总索引、编号目录与质量门禁说明 | YYC³ Team |
 
+
+<!-- yyc3:dev-docs-index -->
+## 开发者文档（统一入口）
+
+- [开发者文档目录索引](./yyc3-saas-website-builder-dashboard/README.md)
+- [架构说明](./yyc3-saas-website-builder-dashboard/yyc3-saas-website-builder-dashboard-架构说明.md)
+- [快速开始与构建测试](./yyc3-saas-website-builder-dashboard/yyc3-saas-website-builder-dashboard-快速开始-构建测试.md)
+- [发布运维与 FAQ](./yyc3-saas-website-builder-dashboard/yyc3-saas-website-builder-dashboard-发布运维-FAQ.md)
+
 ---
 
 <p align="center">
