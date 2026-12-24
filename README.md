@@ -36,6 +36,22 @@
 
 基于 **React 18 + Vite 6 + TypeScript 5.9 + Tailwind CSS 4**，接入 **@yyc3/i18n-core** 实现中文 / English 双语全局覆盖，由 **YYC³ Team** · YYC³（YanYuCloudCube™）开发。
 
+## 🌍 设计语言 · Design Language
+
+**双语全局全维度覆盖 / Bilingual global coverage in all dimensions**
+
+- 当前语种 / Current language：**中文 / Chinese**（默认显示 / default display）
+- 副语种 / Secondary language：English
+- 可安装 YYC³ 自研语言包 / Installable YYC³ self-developed i18n package：
+
+```bash
+npm i @yyc3/i18n-core
+```
+
+> @yyc3/i18n-core 是 YYC³（YanYuCloudCube）智能应用链中的国际化基础设施层，为整个生态提供多语言、AI翻译、MCP协议集成能力。它不仅是一个独立的 i18n 框架，更是 YYC³ 生态「五高五标五化五维」核心理念在国际化领域的具体落地。
+>
+> @yyc3/i18n-core is the i18n infrastructure layer of the YYC³ (YanYuCloudCube) intelligent application chain, providing multilingual support, AI translation and MCP protocol integration. It is not only an independent i18n framework, but also a concrete implementation of the YYC³ "Five-High, Five-Standard, Five-Transformation, Five-Dimension" core philosophy in the internationalization domain.
+
 ## 特性
 
 - **行业与模板配置**：6 个行业（医生、顺势疗法、学校、酒店、房地产、餐厅）与 6 套模板，切换模板自动联动行业
@@ -259,6 +275,10 @@ flowchart TD
 > 所有徽章链接均为仓库相对文件或可访问的公开页面；Coverage 徽章明确标注门禁阈值口径，其余徽章均为可核实的版本、状态或链接。
 
 ## 文档导航
+
+<!-- yyc3:dev-docs -->
+> 📘 开发者文档：[目录索引](./docs/yyc3-saas-website-builder-dashboard/README.md) · [架构说明](./docs/yyc3-saas-website-builder-dashboard/yyc3-saas-website-builder-dashboard-架构说明.md) · [快速开始与构建测试](./docs/yyc3-saas-website-builder-dashboard/yyc3-saas-website-builder-dashboard-快速开始-构建测试.md) · [发布运维与 FAQ](./docs/yyc3-saas-website-builder-dashboard/yyc3-saas-website-builder-dashboard-发布运维-FAQ.md) · [文档总索引](./docs/README.md)
+
 
 | 文档 | 说明 |
 | ---- | ---- |
