@@ -109,7 +109,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - 修复 `TemplateThumbnail` 使用无效样式属性 `ringColor` 的问题
 - 修复自定义配色选择后预览与标签未应用自定义颜色的问题
 - 修复 `package.json` 包名仍为 `@figma/my-make-file` 的项目标识问题
-- 修复 `AGENTS.md` 指向已删除文件 `guidelines/Guidelines.md` 的失效链接
+- 修复 `AGENTS.md` 指向已删除文件 `docs/YYC3-项目规范-设计指导.md` 的失效链接
 - 修复 Dependabot 因 `.figma/backup` 子目录触发 pnpm workspace 报错的配置问题（限定更新根目录）
 
 ## [0.0.1] - 2026-12-17
