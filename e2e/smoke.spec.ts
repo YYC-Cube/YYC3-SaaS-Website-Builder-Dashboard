@@ -28,7 +28,7 @@ test.describe('首屏与加载 / boot & first paint', () => {
     page.on('requestfailed', (request) => failed.push(request.url()))
     await page.goto('/')
 
-    await expect(page).toHaveTitle(/YYC³ SaaS Website Builder Dashboard/)
+    await expect(page).toHaveTitle(/YYC³ SaaS 智能建站工作台/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('YYC³')
 
