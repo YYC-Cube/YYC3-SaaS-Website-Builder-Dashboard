@@ -1,12 +1,15 @@
 {
-  "title": "YYC³ SaaS Website Builder Dashboard",
+  "title": "YYC³ SaaS 智能建站工作台",
   "language": "zh-CN",
-  "description": "YYC³ SaaS 智能建站工作台 — 面向代理机构与销售团队，按行业选择模板、配色、页面与功能，实时预览并生成报价方案。",
+  "description": "面向代理机构与销售团队的 SaaS 智能建站工作台：按行业选择模板、配色、页面与功能，实时预览并生成报价方案。",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "icons": {
+    "icon": "/yyc3-icons/favicon/favicon.ico"
   }
 }
